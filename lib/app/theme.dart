@@ -95,14 +95,14 @@ class CustomColors extends ThemeExtension<CustomColors> {
   static const CustomColors dark = CustomColors(
     success: Color(0xFF66BB6A),
     warning: Color(0xFFFFB74D),
-    info: Color(0xFF42A5F5),
-    cardBackground: Color(0xFF111418),
-    shimmerBase: Color(0xFF2A2F36),
-    shimmerHighlight: Color(0xFF161A20),
-    favorite: Color(0xFFF56565),
-    favoriteLight: Color(0xFFFC8181),
-    surfaceVariant: Color(0xFF161A20),
-    outline: Color(0xFF2A2F36),
+    info: Color(0xFF2196F3), // Vibrant red instead of blue
+    cardBackground: Color(0xFF0A0A0A), // Very dark black for cards
+    shimmerBase: Color(0xFF1A1A1A), // Dark gray for shimmer
+    shimmerHighlight: Color(0xFF0A0A0A), // Very dark for shimmer highlight
+    favorite: Color(0xFFFF4444), // Vibrant red for favorites
+    favoriteLight: Color(0xFFFF6B6B), // Lighter vibrant red
+    surfaceVariant: Color(0xFF0A0A0A), // Very dark black for surface variants
+    outline: Color(0xFF1A1A1A), // Dark gray for outlines
   );
 }
 
@@ -116,12 +116,12 @@ class AppTheme {
   static const Color lightOnBackgroundColor = Color(0xFF0B0F13);
 
   // Color palette - Dark theme optimized
-  static const Color darkPrimaryColor = Color(0xFF90CAF9);
-  static const Color darkSecondaryColor = Color(0xFFF48FB1);
-  static const Color darkBackgroundColor = Color(0xFF0B0F13);
-  static const Color darkSurfaceColor = Color(0xFF111418);
-  static const Color darkOnSurfaceColor = Color(0xFFE6E8EC);
-  static const Color darkOnBackgroundColor = Color(0xFFE6E8EC);
+  static const Color darkPrimaryColor = Color(0xFFFF4444); // Vibrant red instead of blue
+  static const Color darkSecondaryColor = Color(0xFFFF6B6B); // Vibrant red instead of pink
+  static const Color darkBackgroundColor = Color(0xFF000000); // Pure black
+  static const Color darkSurfaceColor = Color(0xFF0A0A0A); // Very dark black
+  static const Color darkOnSurfaceColor = Color(0xFFFFFFFF); // Pure white for main text
+  static const Color darkOnBackgroundColor = Color(0xFFFFFFFF); // Pure white for main text
 
   // Typography
   static const TextTheme textTheme = TextTheme(
@@ -279,14 +279,14 @@ class AppTheme {
       onError: Colors.black,
       surface: darkSurfaceColor,
       onSurface: darkOnSurfaceColor,
-      surfaceContainerHighest: const Color(0xFF161A20),
-      onSurfaceVariant: const Color(0xFFA9B0B8),
-      outline: const Color(0xFF2A2F36),
-      outlineVariant: const Color(0xFF2A2F36),
+      surfaceContainerHighest: const Color(0xFF0A0A0A), // Very dark black
+      onSurfaceVariant: const Color(0xFF9CA3AF), // Medium gray for secondary text
+      outline: const Color(0xFF1A1A1A), // Dark gray for outlines
+      outlineVariant: const Color(0xFF1A1A1A), // Dark gray for outline variants
       shadow: Colors.black.withValues(alpha: 0.3),
       scrim: Colors.black.withValues(alpha: 0.3),
-      inverseSurface: const Color(0xFFE6E8EC),
-      onInverseSurface: const Color(0xFF0B0F13),
+      inverseSurface: const Color(0xFFFFFFFF), // White for inverse surface
+      onInverseSurface: const Color(0xFF000000), // Black for inverse surface text
       inversePrimary: const Color(0xFF1976D2),
       surfaceTint: darkPrimaryColor,
     );

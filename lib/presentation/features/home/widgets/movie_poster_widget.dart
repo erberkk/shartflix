@@ -35,9 +35,9 @@ class MoviePosterWidget extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Poster Image with Favorite Button
+              // Poster Image - takes most of the height
               Expanded(
-                flex: 4,
+                flex: 5,
                 child: Stack(
                   children: [
                     // Poster Image
@@ -77,6 +77,7 @@ class MoviePosterWidget extends StatelessWidget {
                               ),
                       ),
                     ),
+                    
                     // Favorite Button
                     Positioned(
                       top: 8,
@@ -100,6 +101,7 @@ class MoviePosterWidget extends StatelessWidget {
                         ),
                       ),
                     ),
+                    
                     // Rating Badge
                     if (movie.voteAverage != null && movie.voteAverage! > 0)
                       Positioned(
@@ -127,33 +129,17 @@ class MoviePosterWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              // Movie Info
-              Expanded(
-                flex: 2,
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Title
-                      Text(
-                        movie.title,
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 2),
-                      // Release Year
-                      if (movie.releaseYear != null)
-                        Text(
-                          movie.releaseYear!,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: Colors.grey[600]),
-                        ),
-                    ],
+              
+              // Text section below image
+              Container(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  '${movie.title}${movie.releaseYear != null ? ' - ${movie.releaseYear}' : ''}',
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
                   ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],

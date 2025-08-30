@@ -210,7 +210,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
       return User(
         id: user.uid,
         email: user.email ?? '',
-        displayName: user.displayName,
+        displayName: firestoreUser?.displayName ?? user.displayName, // Use Firestore displayName first, fallback to Firebase Auth
         photoData: firestoreUser?.photoData,
         emailVerified: user.emailVerified,
         createdAt: user.metadata.creationTime,

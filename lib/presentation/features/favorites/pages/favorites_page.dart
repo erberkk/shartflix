@@ -231,9 +231,9 @@ class _FavoritesPageState extends State<FavoritesPage>
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Poster Image with Remove from Favorites Button
+              // Poster Image - takes most of the height
               Expanded(
-                flex: 4,
+                flex: 5,
                 child: Stack(
                   children: [
                     // Poster Image
@@ -273,6 +273,7 @@ class _FavoritesPageState extends State<FavoritesPage>
                               ),
                       ),
                     ),
+                    
                     // Remove from Favorites Button
                     Positioned(
                       top: 8,
@@ -293,80 +294,27 @@ class _FavoritesPageState extends State<FavoritesPage>
                             padding: const EdgeInsets.all(8.0),
                             child: Icon(
                               Icons.favorite,
-                              color:
-                                  Theme.of(
-                                    context,
-                                  ).extension<CustomColors>()?.favorite ??
-                                  Colors.red,
+                              color: Colors.red,
                               size: 20,
                             ),
                           ),
                         ),
                       ),
                     ),
-                    // Rating Badge
-                    if (movie.voteAverage != null && movie.voteAverage! > 0)
-                      Positioned(
-                        top: 8,
-                        left: 8,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: _getRatingColor(movie.ratingPercentage),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(
-                                Icons.star,
-                                color: Colors.white,
-                                size: 14,
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                '${movie.ratingPercentage}%',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
                   ],
                 ),
               ),
-              // Movie Info
-              Expanded(
-                flex: 2,
-                child: Padding(
-                  padding: const EdgeInsets.all(12.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          movie.title,
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.bold),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (movie.releaseYear != null)
-                        Text(
-                          movie.releaseYear!,
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(color: Colors.grey[600]),
-                        ),
-                    ],
+              
+              // Text section below image
+              Container(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  '${movie.title}${movie.releaseYear != null ? ' - ${movie.releaseYear}' : ''}',
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
                   ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
