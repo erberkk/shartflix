@@ -1,0 +1,34 @@
+# Dart files (use dart format instead)
+*.dart
+
+# Build and generated files
+build/
+.dart_tool/
+*.g.dart
+*.freezed.dart
+
+# Dependencies
+node_modules/
+android/
+ios/
+macos/
+linux/
+windows/
+
+# Generated files
+*.iml
+.metadata
+.flutter-plugins-dependencies
+
+# Large files
+*.lock
+*.jar
+*.aar
+
+# IDE files
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

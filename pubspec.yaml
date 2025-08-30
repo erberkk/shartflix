@@ -1,0 +1,125 @@
+name: shartflix
+description: "A new Flutter project."
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # UI & Navigation
+  cupertino_icons: ^1.0.8
+  go_router: ^14.6.2
+
+  # State Management
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+
+  # Network & API
+  dio: ^5.7.0
+  crypto: ^3.0.3
+
+  # Dependency Injection
+  get_it: ^8.0.2
+
+  # Code Generation
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+
+  # Storage
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.3.2
+  path: ^1.9.0
+
+  # Images & Media
+  cached_network_image: ^3.4.1
+  image_picker: ^1.1.2
+
+  # Localization & Utils
+  intl: ^0.20.2
+  logger: ^2.4.0
+
+  # Logging & Monitoring
+  uuid: ^4.5.1
+
+  # Firebase
+  firebase_core: ^3.15.2
+  firebase_auth: ^5.7.0
+  cloud_firestore: ^5.5.0
+  firebase_analytics: ^11.3.3
+  firebase_crashlytics: ^4.1.3
+
+  # Animation & UI Enhancement
+  lottie: ^3.1.3
+
+  # Environment
+  flutter_dotenv: ^5.1.0
+
+# Flutter Native Splash Configuration
+flutter_native_splash:
+  color: "#1976D2"
+  image: lib/assets/app-icon.png
+  color_dark: "#000000"
+  image_dark: lib/assets/app-icon.png
+  android_12:
+    image: lib/assets/app-icon.png
+    icon_background_color: "#1976D2"
+    image_dark: lib/assets/app-icon.png
+    icon_background_color_dark: "#000000"
+
+# Flutter Launcher Icons Configuration
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "lib/assets/app-icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#1976D2"
+  adaptive_icon_foreground: "lib/assets/app-icon.png"
+  remove_alpha_ios: true
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Asset generation
+  flutter_launcher_icons: ^0.13.1
+
+  # Linting
+  flutter_lints: ^5.0.0
+
+  # Code Generation
+  build_runner: ^2.4.13
+  freezed: ^2.5.7
+  json_serializable: ^6.8.0
+
+  # App Enhancement
+  flutter_native_splash: ^2.4.1
+
+flutter:
+  uses-material-design: true
+
+  # Localization
+  generate: true
+
+  # Environment files
+  assets:
+    - .env
+    - assets/images/
+    - assets/icons/
+
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700

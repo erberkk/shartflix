@@ -1,0 +1,13 @@
+{
+  "name": "shartflix",
+  "description": "Shartflix Flutter App with Professional Logging",
+  "scripts": {
+    "format": "prettier --write \"*.{json,yaml,yml,md}\" \"functions/**/*.{ts,js,json}\" && dart format lib/ test/",
+    "format:check": "prettier --check \"*.{json,yaml,yml,md}\" \"functions/**/*.{ts,js,json}\" && dart format --set-exit-if-changed lib/ test/",
+    "format:prettier": "prettier --write \"*.{json,yaml,yml,md}\" \"functions/**/*.{ts,js,json}\"",
+    "format:dart": "dart format lib/ test/"
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0"
+  }
+}

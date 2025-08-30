@@ -1,0 +1,194 @@
+{
+  "appTitle": "Shartflix",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "tabHome": "Home",
+  "@tabHome": {
+    "description": "Home tab label"
+  },
+  "tabFavorites": "Favorites",
+  "@tabFavorites": {
+    "description": "Favorites tab label"
+  },
+  "tabProfile": "Profile",
+  "@tabProfile": {
+    "description": "Profile tab label"
+  },
+  "login": "Login",
+  "@login": {
+    "description": "Login button text"
+  },
+  "register": "Register",
+  "@register": {
+    "description": "Register button text"
+  },
+  "email": "Email",
+  "@email": {
+    "description": "Email field label"
+  },
+  "password": "Password",
+  "@password": {
+    "description": "Password field label"
+  },
+  "name": "Name",
+  "@name": {
+    "description": "Name field label"
+  },
+  "logout": "Logout",
+  "@logout": {
+    "description": "Logout button text"
+  },
+  "favorites": "Favorites",
+  "@favorites": {
+    "description": "Favorites section title"
+  },
+  "uploadPhoto": "Upload Photo",
+  "@uploadPhoto": {
+    "description": "Upload photo button text"
+  },
+  "limitedOfferTitle": "Limited Time Offer!",
+  "@limitedOfferTitle": {
+    "description": "Limited offer title"
+  },
+  "limitedOfferCta": "Get Premium Now",
+  "@limitedOfferCta": {
+    "description": "Limited offer call to action"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Language setting label"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English language option"
+  },
+  "languageTurkish": "Turkish",
+  "@languageTurkish": {
+    "description": "Turkish language option"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Settings section title"
+  },
+  "theme": "Theme",
+  "@theme": {
+    "description": "Theme setting label"
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Light theme option"
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Dark theme option"
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "System theme option"
+  },
+  "apply": "Apply",
+  "@apply": {
+    "description": "Apply button text"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel button text"
+  },
+  "welcomeBack": "Welcome back!",
+  "@welcomeBack": {
+    "description": "Welcome back message on login page"
+  },
+  "createAccount": "Create your account to get started",
+  "@createAccount": {
+    "description": "Create account message on register page"
+  },
+  "joinApp": "Join Shartflix",
+  "@joinApp": {
+    "description": "Join app message on register page"
+  },
+  "pleaseEnterEmail": "Please enter your email",
+  "@pleaseEnterEmail": {
+    "description": "Email validation message"
+  },
+  "pleaseEnterValidEmail": "Please enter a valid email",
+  "@pleaseEnterValidEmail": {
+    "description": "Email format validation message"
+  },
+  "pleaseEnterPassword": "Please enter your password",
+  "@pleaseEnterPassword": {
+    "description": "Password validation message"
+  },
+  "pleaseEnterName": "Please enter your name",
+  "@pleaseEnterName": {
+    "description": "Name validation message"
+  },
+  "passwordsDoNotMatch": "Passwords do not match",
+  "@passwordsDoNotMatch": {
+    "description": "Password confirmation validation message"
+  },
+  "passwordTooShort": "Password must be at least 6 characters",
+  "@passwordsTooShort": {
+    "description": "Password length validation message"
+  },
+  "confirmPassword": "Confirm Password",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "pleaseConfirmPassword": "Please confirm your password",
+  "@pleaseConfirmPassword": {
+    "description": "Password confirmation validation message"
+  },
+  "passwordRequirements": "Password must contain both letters and numbers",
+  "@passwordRequirements": {
+    "description": "Password complexity validation message"
+  },
+  "nameTooShort": "Name must be at least 2 characters",
+  "@nameTooShort": {
+    "description": "Name length validation message"
+  },
+  "filters": "Filters",
+  "@filters": {
+    "description": "Filters title"
+  },
+  "filter": "Filter",
+  "@filter": {
+    "description": "Filter button text"
+  },
+  "clear": "Clear",
+  "@clear": {
+    "description": "Clear button text"
+  },
+  "apply": "Apply",
+  "@apply": {
+    "description": "Apply button text"
+  },
+  "searchMovies": "Search movies...",
+  "@searchMovies": {
+    "description": "Search movies placeholder"
+  },
+  "genre": "Genre",
+  "@genre": {
+    "description": "Genre filter label"
+  },
+  "allGenres": "All genres",
+  "@allGenres": {
+    "description": "All genres option"
+  },
+  "year": "Year",
+  "@year": {
+    "description": "Year filter label"
+  },
+  "allYears": "All years",
+  "@allYears": {
+    "description": "All years option"
+  },
+  "showOnlyUnliked": "Show only unliked movies",
+  "@showOnlyUnliked": {
+    "description": "Show only unliked movies checkbox"
+  },
+  "tagline": "Your Movie Companion",
+  "@tagline": {
+    "description": "App tagline on splash screen"
+  }
+}
