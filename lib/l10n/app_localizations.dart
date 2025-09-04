@@ -379,6 +379,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your Movie Companion'**
   String get tagline;
+
+  /// Generic separator text between actions
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get or;
+
+  /// Create account button text
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccountCta;
+
+  /// Forgot password link text
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgotPassword;
+
+  /// Temporary message for forgot password
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password feature coming soon'**
+  String get forgotPasswordComingSoon;
+
+  /// Registration terms and privacy notice
+  ///
+  /// In en, this message translates to:
+  /// **'By creating an account, you agree to our Terms of Service and Privacy Policy.'**
+  String get termsNotice;
+
+  /// Login link on register page
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign In'**
+  String get alreadyHaveAccountSignIn;
+
+  /// Dismiss action label
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get dismiss;
+
+  /// Loading message for movies
+  ///
+  /// In en, this message translates to:
+  /// **'Loading movies...'**
+  String get loadingMovies;
+
+  /// Empty state title for movies
+  ///
+  /// In en, this message translates to:
+  /// **'No movies found'**
+  String get noMoviesFound;
+
+  /// Empty state subtitle refresh hint
+  ///
+  /// In en, this message translates to:
+  /// **'Pull down to refresh and try again'**
+  String get pullToRefresh;
+
+  /// Refresh action label
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// End of list message
+  ///
+  /// In en, this message translates to:
+  /// **'No more movies to load'**
+  String get noMoreMovies;
+
+  /// Loading message for favorites
+  ///
+  /// In en, this message translates to:
+  /// **'Loading favorites...'**
+  String get loadingFavorites;
+
+  /// Empty state title for favorites
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get noFavoritesYet;
+
+  /// Empty state subtitle for favorites
+  ///
+  /// In en, this message translates to:
+  /// **'Movies you mark as favorites will appear here'**
+  String get moviesYouMarkFavorites;
+
+  /// Refreshing message for favorites
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing favorites...'**
+  String get refreshingFavorites;
+
+  /// Error title for favorites
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading favorites'**
+  String get errorLoadingFavorites;
+
+  /// Retry action label
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// Placeholder name when user has no display name
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous User'**
+  String get anonymousUser;
+
+  /// Pick photo from gallery
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get chooseFromGallery;
+
+  /// Take a photo with camera
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get takePhoto;
+
+  /// Logout confirmation message
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get areYouSureLogout;
+
+  /// Limited offer subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t miss special discounts!'**
+  String get limitedOfferSubtitle;
+
+  /// Loading message for limited offer
+  ///
+  /// In en, this message translates to:
+  /// **'Loading offer...'**
+  String get loadingOffer;
+
+  /// Error message for limited offer
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load offer'**
+  String get failedToLoadOffer;
+
+  /// Success message after sending reset email
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset email sent. Check your inbox.'**
+  String get passwordResetEmailSent;
+
+  /// Validation for empty email on reset
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email address.'**
+  String get pleaseEnterYourEmailAddress;
+
+  /// Validation for invalid email on reset
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address.'**
+  String get pleaseEnterValidEmailAddress;
+
+  /// No description provided for @failedToSendResetEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send reset email. Please try again.'**
+  String get failedToSendResetEmail;
 }
 
 class _AppLocalizationsDelegate

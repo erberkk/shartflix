@@ -56,15 +56,8 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Theme.of(context).colorScheme.primary,
-              Theme.of(context).colorScheme.primaryContainer,
-            ],
-          ),
+        decoration: const BoxDecoration(
+          color: Colors.black,
         ),
         child: Center(
           child: FadeTransition(
@@ -74,10 +67,28 @@ class _SplashScreenState extends State<SplashScreen>
               children: [
                 // App Icon - simple and clean
                 Image.asset(
-                  'assets/icons/icon.png',
+                  'assets/app-icon.png',
                   width: 120,
                   height: 120,
                   fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      width: 120,
+                      height: 120,
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(60),
+                      ),
+                      child: const Icon(
+                        Icons.error,
+                        color: Colors.white,
+                        size: 60,
+                      ),
+                    );
+                  },
+                  frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+                    return child;
+                  },
                 ),
 
                 const SizedBox(height: 32),
@@ -85,17 +96,15 @@ class _SplashScreenState extends State<SplashScreen>
                 // App Title
                 Text(
                   'Shartflix',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 56,
                     fontWeight: FontWeight.w900,
-                    color: Theme.of(context).colorScheme.onPrimary,
+                    color: Colors.white,
                     letterSpacing: 3.0,
                     shadows: [
                       Shadow(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.shadow.withValues(alpha: 0.6),
-                        offset: const Offset(0, 6),
+                        color: Colors.black54,
+                        offset: Offset(0, 6),
                         blurRadius: 12,
                       ),
                     ],
@@ -107,11 +116,9 @@ class _SplashScreenState extends State<SplashScreen>
                 // Tagline
                 Text(
                   AppLocalizations.of(context)!.tagline,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 18,
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.onPrimary.withValues(alpha: 0.9),
+                    color: Colors.white,
                     fontWeight: FontWeight.w300,
                     letterSpacing: 1.0,
                   ),
@@ -124,8 +131,8 @@ class _SplashScreenState extends State<SplashScreen>
                   width: 50,
                   height: 50,
                   child: CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      Theme.of(context).colorScheme.onPrimary,
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                      Colors.red,
                     ),
                     strokeWidth: 4,
                   ),

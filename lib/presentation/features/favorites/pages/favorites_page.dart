@@ -9,7 +9,6 @@ import '../../../common/widgets/empty_state_widget.dart';
 import '../../../common/widgets/movie_detail_popup.dart';
 import '../../../common/widgets/movie_filter_bottom_sheet.dart';
 import '../../../common/services/scroll_service.dart';
-import '../../../../app/theme.dart';
 
 class FavoritesPage extends StatefulWidget {
   const FavoritesPage({super.key});
@@ -73,14 +72,14 @@ class _FavoritesPageState extends State<FavoritesPage>
         },
         builder: (context, state) {
           return state.when(
-            initial: () => const LoadingWidget(message: 'Loading favorites...'),
-            loading: () => const LoadingWidget(message: 'Loading favorites...'),
+            initial: () => LoadingWidget(message: l10n.loadingFavorites),
+            loading: () => LoadingWidget(message: l10n.loadingFavorites),
             loaded: (favoriteMovies) {
               if (favoriteMovies.isEmpty) {
                 return EmptyStateWidget(
-                  title: 'No favorites yet',
-                  subtitle: 'Movies you mark as favorites will appear here',
-                  actionLabel: 'Refresh',
+                  title: l10n.noFavoritesYet,
+                  subtitle: l10n.moviesYouMarkFavorites,
+                  actionLabel: l10n.refresh,
                   onActionPressed: () {
                     context.read<FavoritesBloc>().add(
                       const FavoritesEvent.refreshRequested(),
@@ -173,12 +172,11 @@ class _FavoritesPageState extends State<FavoritesPage>
                 ],
               );
             },
-            refreshing: () =>
-                const LoadingWidget(message: 'Refreshing favorites...'),
+            refreshing: () => LoadingWidget(message: l10n.refreshingFavorites),
             error: (error) => EmptyStateWidget(
-              title: 'Error loading favorites',
+              title: l10n.errorLoadingFavorites,
               subtitle: error,
-              actionLabel: 'Retry',
+              actionLabel: l10n.retry,
               onActionPressed: () {
                 context.read<FavoritesBloc>().add(
                   const FavoritesEvent.loadRequested(),
@@ -199,9 +197,10 @@ class _FavoritesPageState extends State<FavoritesPage>
 
     return SizedBox(
       height: 280,
-      child: Card(
-        elevation: 4,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+        ),
         child: InkWell(
           onTap: () {
             // Check if movie is still in favorites (for accurate state)

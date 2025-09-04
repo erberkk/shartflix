@@ -164,6 +164,11 @@ class FirebaseAuthService {
 
   Future<void> sendPasswordResetEmail(String email) async {
     try {
+      // Pre-check if the email exists to provide a clear error to the user
+      final methods = await _firebaseAuth.fetchSignInMethodsForEmail(email);
+      if (methods.isEmpty) {
+        throw Exception('No user found with this email address.');
+      }
       await _firebaseAuth.sendPasswordResetEmail(email: email);
     } on FirebaseAuthException catch (e, stackTrace) {
       // Log Firebase Auth password reset error

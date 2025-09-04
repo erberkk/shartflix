@@ -87,9 +87,10 @@ class FavoritesSection extends StatelessWidget {
 
     return SizedBox(
       height: 200,
-      child: Card(
-        elevation: 4,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+        ),
         child: InkWell(
           onTap: () {
             ScaffoldMessenger.of(

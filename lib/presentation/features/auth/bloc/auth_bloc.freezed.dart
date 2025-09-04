@@ -29,6 +29,7 @@ mixin _$AuthEvent {
     required TResult Function() signOutRequested,
     required TResult Function(User? user) authStatusChanged,
     required TResult Function() checkAuthStatus,
+    required TResult Function(String email) passwordResetRequested,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
@@ -38,6 +39,7 @@ mixin _$AuthEvent {
     TResult? Function()? signOutRequested,
     TResult? Function(User? user)? authStatusChanged,
     TResult? Function()? checkAuthStatus,
+    TResult? Function(String email)? passwordResetRequested,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
@@ -47,6 +49,7 @@ mixin _$AuthEvent {
     TResult Function()? signOutRequested,
     TResult Function(User? user)? authStatusChanged,
     TResult Function()? checkAuthStatus,
+    TResult Function(String email)? passwordResetRequested,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -56,6 +59,8 @@ mixin _$AuthEvent {
     required TResult Function(AuthSignOutRequested value) signOutRequested,
     required TResult Function(AuthStatusChanged value) authStatusChanged,
     required TResult Function(AuthCheckStatus value) checkAuthStatus,
+    required TResult Function(PasswordResetRequested value)
+    passwordResetRequested,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
@@ -64,6 +69,7 @@ mixin _$AuthEvent {
     TResult? Function(AuthSignOutRequested value)? signOutRequested,
     TResult? Function(AuthStatusChanged value)? authStatusChanged,
     TResult? Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult? Function(PasswordResetRequested value)? passwordResetRequested,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
@@ -72,6 +78,7 @@ mixin _$AuthEvent {
     TResult Function(AuthSignOutRequested value)? signOutRequested,
     TResult Function(AuthStatusChanged value)? authStatusChanged,
     TResult Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult Function(PasswordResetRequested value)? passwordResetRequested,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
 }
@@ -190,6 +197,7 @@ class _$AuthSignInRequestedImpl implements AuthSignInRequested {
     required TResult Function() signOutRequested,
     required TResult Function(User? user) authStatusChanged,
     required TResult Function() checkAuthStatus,
+    required TResult Function(String email) passwordResetRequested,
   }) {
     return signInRequested(email, password);
   }
@@ -203,6 +211,7 @@ class _$AuthSignInRequestedImpl implements AuthSignInRequested {
     TResult? Function()? signOutRequested,
     TResult? Function(User? user)? authStatusChanged,
     TResult? Function()? checkAuthStatus,
+    TResult? Function(String email)? passwordResetRequested,
   }) {
     return signInRequested?.call(email, password);
   }
@@ -216,6 +225,7 @@ class _$AuthSignInRequestedImpl implements AuthSignInRequested {
     TResult Function()? signOutRequested,
     TResult Function(User? user)? authStatusChanged,
     TResult Function()? checkAuthStatus,
+    TResult Function(String email)? passwordResetRequested,
     required TResult orElse(),
   }) {
     if (signInRequested != null) {
@@ -232,6 +242,8 @@ class _$AuthSignInRequestedImpl implements AuthSignInRequested {
     required TResult Function(AuthSignOutRequested value) signOutRequested,
     required TResult Function(AuthStatusChanged value) authStatusChanged,
     required TResult Function(AuthCheckStatus value) checkAuthStatus,
+    required TResult Function(PasswordResetRequested value)
+    passwordResetRequested,
   }) {
     return signInRequested(this);
   }
@@ -244,6 +256,7 @@ class _$AuthSignInRequestedImpl implements AuthSignInRequested {
     TResult? Function(AuthSignOutRequested value)? signOutRequested,
     TResult? Function(AuthStatusChanged value)? authStatusChanged,
     TResult? Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult? Function(PasswordResetRequested value)? passwordResetRequested,
   }) {
     return signInRequested?.call(this);
   }
@@ -256,6 +269,7 @@ class _$AuthSignInRequestedImpl implements AuthSignInRequested {
     TResult Function(AuthSignOutRequested value)? signOutRequested,
     TResult Function(AuthStatusChanged value)? authStatusChanged,
     TResult Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult Function(PasswordResetRequested value)? passwordResetRequested,
     required TResult orElse(),
   }) {
     if (signInRequested != null) {
@@ -388,6 +402,7 @@ class _$AuthSignUpRequestedImpl implements AuthSignUpRequested {
     required TResult Function() signOutRequested,
     required TResult Function(User? user) authStatusChanged,
     required TResult Function() checkAuthStatus,
+    required TResult Function(String email) passwordResetRequested,
   }) {
     return signUpRequested(email, password, displayName);
   }
@@ -401,6 +416,7 @@ class _$AuthSignUpRequestedImpl implements AuthSignUpRequested {
     TResult? Function()? signOutRequested,
     TResult? Function(User? user)? authStatusChanged,
     TResult? Function()? checkAuthStatus,
+    TResult? Function(String email)? passwordResetRequested,
   }) {
     return signUpRequested?.call(email, password, displayName);
   }
@@ -414,6 +430,7 @@ class _$AuthSignUpRequestedImpl implements AuthSignUpRequested {
     TResult Function()? signOutRequested,
     TResult Function(User? user)? authStatusChanged,
     TResult Function()? checkAuthStatus,
+    TResult Function(String email)? passwordResetRequested,
     required TResult orElse(),
   }) {
     if (signUpRequested != null) {
@@ -430,6 +447,8 @@ class _$AuthSignUpRequestedImpl implements AuthSignUpRequested {
     required TResult Function(AuthSignOutRequested value) signOutRequested,
     required TResult Function(AuthStatusChanged value) authStatusChanged,
     required TResult Function(AuthCheckStatus value) checkAuthStatus,
+    required TResult Function(PasswordResetRequested value)
+    passwordResetRequested,
   }) {
     return signUpRequested(this);
   }
@@ -442,6 +461,7 @@ class _$AuthSignUpRequestedImpl implements AuthSignUpRequested {
     TResult? Function(AuthSignOutRequested value)? signOutRequested,
     TResult? Function(AuthStatusChanged value)? authStatusChanged,
     TResult? Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult? Function(PasswordResetRequested value)? passwordResetRequested,
   }) {
     return signUpRequested?.call(this);
   }
@@ -454,6 +474,7 @@ class _$AuthSignUpRequestedImpl implements AuthSignUpRequested {
     TResult Function(AuthSignOutRequested value)? signOutRequested,
     TResult Function(AuthStatusChanged value)? authStatusChanged,
     TResult Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult Function(PasswordResetRequested value)? passwordResetRequested,
     required TResult orElse(),
   }) {
     if (signUpRequested != null) {
@@ -535,6 +556,7 @@ class _$AuthSignOutRequestedImpl implements AuthSignOutRequested {
     required TResult Function() signOutRequested,
     required TResult Function(User? user) authStatusChanged,
     required TResult Function() checkAuthStatus,
+    required TResult Function(String email) passwordResetRequested,
   }) {
     return signOutRequested();
   }
@@ -548,6 +570,7 @@ class _$AuthSignOutRequestedImpl implements AuthSignOutRequested {
     TResult? Function()? signOutRequested,
     TResult? Function(User? user)? authStatusChanged,
     TResult? Function()? checkAuthStatus,
+    TResult? Function(String email)? passwordResetRequested,
   }) {
     return signOutRequested?.call();
   }
@@ -561,6 +584,7 @@ class _$AuthSignOutRequestedImpl implements AuthSignOutRequested {
     TResult Function()? signOutRequested,
     TResult Function(User? user)? authStatusChanged,
     TResult Function()? checkAuthStatus,
+    TResult Function(String email)? passwordResetRequested,
     required TResult orElse(),
   }) {
     if (signOutRequested != null) {
@@ -577,6 +601,8 @@ class _$AuthSignOutRequestedImpl implements AuthSignOutRequested {
     required TResult Function(AuthSignOutRequested value) signOutRequested,
     required TResult Function(AuthStatusChanged value) authStatusChanged,
     required TResult Function(AuthCheckStatus value) checkAuthStatus,
+    required TResult Function(PasswordResetRequested value)
+    passwordResetRequested,
   }) {
     return signOutRequested(this);
   }
@@ -589,6 +615,7 @@ class _$AuthSignOutRequestedImpl implements AuthSignOutRequested {
     TResult? Function(AuthSignOutRequested value)? signOutRequested,
     TResult? Function(AuthStatusChanged value)? authStatusChanged,
     TResult? Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult? Function(PasswordResetRequested value)? passwordResetRequested,
   }) {
     return signOutRequested?.call(this);
   }
@@ -601,6 +628,7 @@ class _$AuthSignOutRequestedImpl implements AuthSignOutRequested {
     TResult Function(AuthSignOutRequested value)? signOutRequested,
     TResult Function(AuthStatusChanged value)? authStatusChanged,
     TResult Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult Function(PasswordResetRequested value)? passwordResetRequested,
     required TResult orElse(),
   }) {
     if (signOutRequested != null) {
@@ -697,6 +725,7 @@ class _$AuthStatusChangedImpl implements AuthStatusChanged {
     required TResult Function() signOutRequested,
     required TResult Function(User? user) authStatusChanged,
     required TResult Function() checkAuthStatus,
+    required TResult Function(String email) passwordResetRequested,
   }) {
     return authStatusChanged(user);
   }
@@ -710,6 +739,7 @@ class _$AuthStatusChangedImpl implements AuthStatusChanged {
     TResult? Function()? signOutRequested,
     TResult? Function(User? user)? authStatusChanged,
     TResult? Function()? checkAuthStatus,
+    TResult? Function(String email)? passwordResetRequested,
   }) {
     return authStatusChanged?.call(user);
   }
@@ -723,6 +753,7 @@ class _$AuthStatusChangedImpl implements AuthStatusChanged {
     TResult Function()? signOutRequested,
     TResult Function(User? user)? authStatusChanged,
     TResult Function()? checkAuthStatus,
+    TResult Function(String email)? passwordResetRequested,
     required TResult orElse(),
   }) {
     if (authStatusChanged != null) {
@@ -739,6 +770,8 @@ class _$AuthStatusChangedImpl implements AuthStatusChanged {
     required TResult Function(AuthSignOutRequested value) signOutRequested,
     required TResult Function(AuthStatusChanged value) authStatusChanged,
     required TResult Function(AuthCheckStatus value) checkAuthStatus,
+    required TResult Function(PasswordResetRequested value)
+    passwordResetRequested,
   }) {
     return authStatusChanged(this);
   }
@@ -751,6 +784,7 @@ class _$AuthStatusChangedImpl implements AuthStatusChanged {
     TResult? Function(AuthSignOutRequested value)? signOutRequested,
     TResult? Function(AuthStatusChanged value)? authStatusChanged,
     TResult? Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult? Function(PasswordResetRequested value)? passwordResetRequested,
   }) {
     return authStatusChanged?.call(this);
   }
@@ -763,6 +797,7 @@ class _$AuthStatusChangedImpl implements AuthStatusChanged {
     TResult Function(AuthSignOutRequested value)? signOutRequested,
     TResult Function(AuthStatusChanged value)? authStatusChanged,
     TResult Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult Function(PasswordResetRequested value)? passwordResetRequested,
     required TResult orElse(),
   }) {
     if (authStatusChanged != null) {
@@ -838,6 +873,7 @@ class _$AuthCheckStatusImpl implements AuthCheckStatus {
     required TResult Function() signOutRequested,
     required TResult Function(User? user) authStatusChanged,
     required TResult Function() checkAuthStatus,
+    required TResult Function(String email) passwordResetRequested,
   }) {
     return checkAuthStatus();
   }
@@ -851,6 +887,7 @@ class _$AuthCheckStatusImpl implements AuthCheckStatus {
     TResult? Function()? signOutRequested,
     TResult? Function(User? user)? authStatusChanged,
     TResult? Function()? checkAuthStatus,
+    TResult? Function(String email)? passwordResetRequested,
   }) {
     return checkAuthStatus?.call();
   }
@@ -864,6 +901,7 @@ class _$AuthCheckStatusImpl implements AuthCheckStatus {
     TResult Function()? signOutRequested,
     TResult Function(User? user)? authStatusChanged,
     TResult Function()? checkAuthStatus,
+    TResult Function(String email)? passwordResetRequested,
     required TResult orElse(),
   }) {
     if (checkAuthStatus != null) {
@@ -880,6 +918,8 @@ class _$AuthCheckStatusImpl implements AuthCheckStatus {
     required TResult Function(AuthSignOutRequested value) signOutRequested,
     required TResult Function(AuthStatusChanged value) authStatusChanged,
     required TResult Function(AuthCheckStatus value) checkAuthStatus,
+    required TResult Function(PasswordResetRequested value)
+    passwordResetRequested,
   }) {
     return checkAuthStatus(this);
   }
@@ -892,6 +932,7 @@ class _$AuthCheckStatusImpl implements AuthCheckStatus {
     TResult? Function(AuthSignOutRequested value)? signOutRequested,
     TResult? Function(AuthStatusChanged value)? authStatusChanged,
     TResult? Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult? Function(PasswordResetRequested value)? passwordResetRequested,
   }) {
     return checkAuthStatus?.call(this);
   }
@@ -904,6 +945,7 @@ class _$AuthCheckStatusImpl implements AuthCheckStatus {
     TResult Function(AuthSignOutRequested value)? signOutRequested,
     TResult Function(AuthStatusChanged value)? authStatusChanged,
     TResult Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult Function(PasswordResetRequested value)? passwordResetRequested,
     required TResult orElse(),
   }) {
     if (checkAuthStatus != null) {
@@ -918,6 +960,185 @@ abstract class AuthCheckStatus implements AuthEvent {
 }
 
 /// @nodoc
+abstract class _$$PasswordResetRequestedImplCopyWith<$Res> {
+  factory _$$PasswordResetRequestedImplCopyWith(
+    _$PasswordResetRequestedImpl value,
+    $Res Function(_$PasswordResetRequestedImpl) then,
+  ) = __$$PasswordResetRequestedImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String email});
+}
+
+/// @nodoc
+class __$$PasswordResetRequestedImplCopyWithImpl<$Res>
+    extends _$AuthEventCopyWithImpl<$Res, _$PasswordResetRequestedImpl>
+    implements _$$PasswordResetRequestedImplCopyWith<$Res> {
+  __$$PasswordResetRequestedImplCopyWithImpl(
+    _$PasswordResetRequestedImpl _value,
+    $Res Function(_$PasswordResetRequestedImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? email = null}) {
+    return _then(
+      _$PasswordResetRequestedImpl(
+        email: null == email
+            ? _value.email
+            : email // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+class _$PasswordResetRequestedImpl implements PasswordResetRequested {
+  const _$PasswordResetRequestedImpl({required this.email});
+
+  @override
+  final String email;
+
+  @override
+  String toString() {
+    return 'AuthEvent.passwordResetRequested(email: $email)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PasswordResetRequestedImpl &&
+            (identical(other.email, email) || other.email == email));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, email);
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PasswordResetRequestedImplCopyWith<_$PasswordResetRequestedImpl>
+  get copyWith =>
+      __$$PasswordResetRequestedImplCopyWithImpl<_$PasswordResetRequestedImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String email, String password) signInRequested,
+    required TResult Function(
+      String email,
+      String password,
+      String? displayName,
+    )
+    signUpRequested,
+    required TResult Function() signOutRequested,
+    required TResult Function(User? user) authStatusChanged,
+    required TResult Function() checkAuthStatus,
+    required TResult Function(String email) passwordResetRequested,
+  }) {
+    return passwordResetRequested(email);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String email, String password)? signInRequested,
+    TResult? Function(String email, String password, String? displayName)?
+    signUpRequested,
+    TResult? Function()? signOutRequested,
+    TResult? Function(User? user)? authStatusChanged,
+    TResult? Function()? checkAuthStatus,
+    TResult? Function(String email)? passwordResetRequested,
+  }) {
+    return passwordResetRequested?.call(email);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String email, String password)? signInRequested,
+    TResult Function(String email, String password, String? displayName)?
+    signUpRequested,
+    TResult Function()? signOutRequested,
+    TResult Function(User? user)? authStatusChanged,
+    TResult Function()? checkAuthStatus,
+    TResult Function(String email)? passwordResetRequested,
+    required TResult orElse(),
+  }) {
+    if (passwordResetRequested != null) {
+      return passwordResetRequested(email);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(AuthSignInRequested value) signInRequested,
+    required TResult Function(AuthSignUpRequested value) signUpRequested,
+    required TResult Function(AuthSignOutRequested value) signOutRequested,
+    required TResult Function(AuthStatusChanged value) authStatusChanged,
+    required TResult Function(AuthCheckStatus value) checkAuthStatus,
+    required TResult Function(PasswordResetRequested value)
+    passwordResetRequested,
+  }) {
+    return passwordResetRequested(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(AuthSignInRequested value)? signInRequested,
+    TResult? Function(AuthSignUpRequested value)? signUpRequested,
+    TResult? Function(AuthSignOutRequested value)? signOutRequested,
+    TResult? Function(AuthStatusChanged value)? authStatusChanged,
+    TResult? Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult? Function(PasswordResetRequested value)? passwordResetRequested,
+  }) {
+    return passwordResetRequested?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(AuthSignInRequested value)? signInRequested,
+    TResult Function(AuthSignUpRequested value)? signUpRequested,
+    TResult Function(AuthSignOutRequested value)? signOutRequested,
+    TResult Function(AuthStatusChanged value)? authStatusChanged,
+    TResult Function(AuthCheckStatus value)? checkAuthStatus,
+    TResult Function(PasswordResetRequested value)? passwordResetRequested,
+    required TResult orElse(),
+  }) {
+    if (passwordResetRequested != null) {
+      return passwordResetRequested(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class PasswordResetRequested implements AuthEvent {
+  const factory PasswordResetRequested({required final String email}) =
+      _$PasswordResetRequestedImpl;
+
+  String get email;
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PasswordResetRequestedImplCopyWith<_$PasswordResetRequestedImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
 mixin _$AuthState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
@@ -925,6 +1146,8 @@ mixin _$AuthState {
     required TResult Function() authenticating,
     required TResult Function(User user) authenticated,
     required TResult Function(String message) authFailure,
+    required TResult Function() passwordResetInProgress,
+    required TResult Function() passwordResetEmailSent,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
@@ -932,6 +1155,8 @@ mixin _$AuthState {
     TResult? Function()? authenticating,
     TResult? Function(User user)? authenticated,
     TResult? Function(String message)? authFailure,
+    TResult? Function()? passwordResetInProgress,
+    TResult? Function()? passwordResetEmailSent,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
@@ -939,6 +1164,8 @@ mixin _$AuthState {
     TResult Function()? authenticating,
     TResult Function(User user)? authenticated,
     TResult Function(String message)? authFailure,
+    TResult Function()? passwordResetInProgress,
+    TResult Function()? passwordResetEmailSent,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -947,6 +1174,10 @@ mixin _$AuthState {
     required TResult Function(AuthAuthenticating value) authenticating,
     required TResult Function(AuthAuthenticated value) authenticated,
     required TResult Function(AuthFailure value) authFailure,
+    required TResult Function(AuthPasswordResetInProgress value)
+    passwordResetInProgress,
+    required TResult Function(AuthPasswordResetEmailSent value)
+    passwordResetEmailSent,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
@@ -954,6 +1185,9 @@ mixin _$AuthState {
     TResult? Function(AuthAuthenticating value)? authenticating,
     TResult? Function(AuthAuthenticated value)? authenticated,
     TResult? Function(AuthFailure value)? authFailure,
+    TResult? Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult? Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
@@ -961,6 +1195,9 @@ mixin _$AuthState {
     TResult Function(AuthAuthenticating value)? authenticating,
     TResult Function(AuthAuthenticated value)? authenticated,
     TResult Function(AuthFailure value)? authFailure,
+    TResult Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
 }
@@ -1033,6 +1270,8 @@ class _$AuthUnauthenticatedImpl implements AuthUnauthenticated {
     required TResult Function() authenticating,
     required TResult Function(User user) authenticated,
     required TResult Function(String message) authFailure,
+    required TResult Function() passwordResetInProgress,
+    required TResult Function() passwordResetEmailSent,
   }) {
     return unauthenticated();
   }
@@ -1044,6 +1283,8 @@ class _$AuthUnauthenticatedImpl implements AuthUnauthenticated {
     TResult? Function()? authenticating,
     TResult? Function(User user)? authenticated,
     TResult? Function(String message)? authFailure,
+    TResult? Function()? passwordResetInProgress,
+    TResult? Function()? passwordResetEmailSent,
   }) {
     return unauthenticated?.call();
   }
@@ -1055,6 +1296,8 @@ class _$AuthUnauthenticatedImpl implements AuthUnauthenticated {
     TResult Function()? authenticating,
     TResult Function(User user)? authenticated,
     TResult Function(String message)? authFailure,
+    TResult Function()? passwordResetInProgress,
+    TResult Function()? passwordResetEmailSent,
     required TResult orElse(),
   }) {
     if (unauthenticated != null) {
@@ -1070,6 +1313,10 @@ class _$AuthUnauthenticatedImpl implements AuthUnauthenticated {
     required TResult Function(AuthAuthenticating value) authenticating,
     required TResult Function(AuthAuthenticated value) authenticated,
     required TResult Function(AuthFailure value) authFailure,
+    required TResult Function(AuthPasswordResetInProgress value)
+    passwordResetInProgress,
+    required TResult Function(AuthPasswordResetEmailSent value)
+    passwordResetEmailSent,
   }) {
     return unauthenticated(this);
   }
@@ -1081,6 +1328,9 @@ class _$AuthUnauthenticatedImpl implements AuthUnauthenticated {
     TResult? Function(AuthAuthenticating value)? authenticating,
     TResult? Function(AuthAuthenticated value)? authenticated,
     TResult? Function(AuthFailure value)? authFailure,
+    TResult? Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult? Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
   }) {
     return unauthenticated?.call(this);
   }
@@ -1092,6 +1342,9 @@ class _$AuthUnauthenticatedImpl implements AuthUnauthenticated {
     TResult Function(AuthAuthenticating value)? authenticating,
     TResult Function(AuthAuthenticated value)? authenticated,
     TResult Function(AuthFailure value)? authFailure,
+    TResult Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
     required TResult orElse(),
   }) {
     if (unauthenticated != null) {
@@ -1152,6 +1405,8 @@ class _$AuthAuthenticatingImpl implements AuthAuthenticating {
     required TResult Function() authenticating,
     required TResult Function(User user) authenticated,
     required TResult Function(String message) authFailure,
+    required TResult Function() passwordResetInProgress,
+    required TResult Function() passwordResetEmailSent,
   }) {
     return authenticating();
   }
@@ -1163,6 +1418,8 @@ class _$AuthAuthenticatingImpl implements AuthAuthenticating {
     TResult? Function()? authenticating,
     TResult? Function(User user)? authenticated,
     TResult? Function(String message)? authFailure,
+    TResult? Function()? passwordResetInProgress,
+    TResult? Function()? passwordResetEmailSent,
   }) {
     return authenticating?.call();
   }
@@ -1174,6 +1431,8 @@ class _$AuthAuthenticatingImpl implements AuthAuthenticating {
     TResult Function()? authenticating,
     TResult Function(User user)? authenticated,
     TResult Function(String message)? authFailure,
+    TResult Function()? passwordResetInProgress,
+    TResult Function()? passwordResetEmailSent,
     required TResult orElse(),
   }) {
     if (authenticating != null) {
@@ -1189,6 +1448,10 @@ class _$AuthAuthenticatingImpl implements AuthAuthenticating {
     required TResult Function(AuthAuthenticating value) authenticating,
     required TResult Function(AuthAuthenticated value) authenticated,
     required TResult Function(AuthFailure value) authFailure,
+    required TResult Function(AuthPasswordResetInProgress value)
+    passwordResetInProgress,
+    required TResult Function(AuthPasswordResetEmailSent value)
+    passwordResetEmailSent,
   }) {
     return authenticating(this);
   }
@@ -1200,6 +1463,9 @@ class _$AuthAuthenticatingImpl implements AuthAuthenticating {
     TResult? Function(AuthAuthenticating value)? authenticating,
     TResult? Function(AuthAuthenticated value)? authenticated,
     TResult? Function(AuthFailure value)? authFailure,
+    TResult? Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult? Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
   }) {
     return authenticating?.call(this);
   }
@@ -1211,6 +1477,9 @@ class _$AuthAuthenticatingImpl implements AuthAuthenticating {
     TResult Function(AuthAuthenticating value)? authenticating,
     TResult Function(AuthAuthenticated value)? authenticated,
     TResult Function(AuthFailure value)? authFailure,
+    TResult Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
     required TResult orElse(),
   }) {
     if (authenticating != null) {
@@ -1301,6 +1570,8 @@ class _$AuthAuthenticatedImpl implements AuthAuthenticated {
     required TResult Function() authenticating,
     required TResult Function(User user) authenticated,
     required TResult Function(String message) authFailure,
+    required TResult Function() passwordResetInProgress,
+    required TResult Function() passwordResetEmailSent,
   }) {
     return authenticated(user);
   }
@@ -1312,6 +1583,8 @@ class _$AuthAuthenticatedImpl implements AuthAuthenticated {
     TResult? Function()? authenticating,
     TResult? Function(User user)? authenticated,
     TResult? Function(String message)? authFailure,
+    TResult? Function()? passwordResetInProgress,
+    TResult? Function()? passwordResetEmailSent,
   }) {
     return authenticated?.call(user);
   }
@@ -1323,6 +1596,8 @@ class _$AuthAuthenticatedImpl implements AuthAuthenticated {
     TResult Function()? authenticating,
     TResult Function(User user)? authenticated,
     TResult Function(String message)? authFailure,
+    TResult Function()? passwordResetInProgress,
+    TResult Function()? passwordResetEmailSent,
     required TResult orElse(),
   }) {
     if (authenticated != null) {
@@ -1338,6 +1613,10 @@ class _$AuthAuthenticatedImpl implements AuthAuthenticated {
     required TResult Function(AuthAuthenticating value) authenticating,
     required TResult Function(AuthAuthenticated value) authenticated,
     required TResult Function(AuthFailure value) authFailure,
+    required TResult Function(AuthPasswordResetInProgress value)
+    passwordResetInProgress,
+    required TResult Function(AuthPasswordResetEmailSent value)
+    passwordResetEmailSent,
   }) {
     return authenticated(this);
   }
@@ -1349,6 +1628,9 @@ class _$AuthAuthenticatedImpl implements AuthAuthenticated {
     TResult? Function(AuthAuthenticating value)? authenticating,
     TResult? Function(AuthAuthenticated value)? authenticated,
     TResult? Function(AuthFailure value)? authFailure,
+    TResult? Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult? Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
   }) {
     return authenticated?.call(this);
   }
@@ -1360,6 +1642,9 @@ class _$AuthAuthenticatedImpl implements AuthAuthenticated {
     TResult Function(AuthAuthenticating value)? authenticating,
     TResult Function(AuthAuthenticated value)? authenticated,
     TResult Function(AuthFailure value)? authFailure,
+    TResult Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
     required TResult orElse(),
   }) {
     if (authenticated != null) {
@@ -1456,6 +1741,8 @@ class _$AuthFailureImpl implements AuthFailure {
     required TResult Function() authenticating,
     required TResult Function(User user) authenticated,
     required TResult Function(String message) authFailure,
+    required TResult Function() passwordResetInProgress,
+    required TResult Function() passwordResetEmailSent,
   }) {
     return authFailure(message);
   }
@@ -1467,6 +1754,8 @@ class _$AuthFailureImpl implements AuthFailure {
     TResult? Function()? authenticating,
     TResult? Function(User user)? authenticated,
     TResult? Function(String message)? authFailure,
+    TResult? Function()? passwordResetInProgress,
+    TResult? Function()? passwordResetEmailSent,
   }) {
     return authFailure?.call(message);
   }
@@ -1478,6 +1767,8 @@ class _$AuthFailureImpl implements AuthFailure {
     TResult Function()? authenticating,
     TResult Function(User user)? authenticated,
     TResult Function(String message)? authFailure,
+    TResult Function()? passwordResetInProgress,
+    TResult Function()? passwordResetEmailSent,
     required TResult orElse(),
   }) {
     if (authFailure != null) {
@@ -1493,6 +1784,10 @@ class _$AuthFailureImpl implements AuthFailure {
     required TResult Function(AuthAuthenticating value) authenticating,
     required TResult Function(AuthAuthenticated value) authenticated,
     required TResult Function(AuthFailure value) authFailure,
+    required TResult Function(AuthPasswordResetInProgress value)
+    passwordResetInProgress,
+    required TResult Function(AuthPasswordResetEmailSent value)
+    passwordResetEmailSent,
   }) {
     return authFailure(this);
   }
@@ -1504,6 +1799,9 @@ class _$AuthFailureImpl implements AuthFailure {
     TResult? Function(AuthAuthenticating value)? authenticating,
     TResult? Function(AuthAuthenticated value)? authenticated,
     TResult? Function(AuthFailure value)? authFailure,
+    TResult? Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult? Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
   }) {
     return authFailure?.call(this);
   }
@@ -1515,6 +1813,9 @@ class _$AuthFailureImpl implements AuthFailure {
     TResult Function(AuthAuthenticating value)? authenticating,
     TResult Function(AuthAuthenticated value)? authenticated,
     TResult Function(AuthFailure value)? authFailure,
+    TResult Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
     required TResult orElse(),
   }) {
     if (authFailure != null) {
@@ -1535,4 +1836,277 @@ abstract class AuthFailure implements AuthState {
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$AuthFailureImplCopyWith<_$AuthFailureImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$AuthPasswordResetInProgressImplCopyWith<$Res> {
+  factory _$$AuthPasswordResetInProgressImplCopyWith(
+    _$AuthPasswordResetInProgressImpl value,
+    $Res Function(_$AuthPasswordResetInProgressImpl) then,
+  ) = __$$AuthPasswordResetInProgressImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AuthPasswordResetInProgressImplCopyWithImpl<$Res>
+    extends _$AuthStateCopyWithImpl<$Res, _$AuthPasswordResetInProgressImpl>
+    implements _$$AuthPasswordResetInProgressImplCopyWith<$Res> {
+  __$$AuthPasswordResetInProgressImplCopyWithImpl(
+    _$AuthPasswordResetInProgressImpl _value,
+    $Res Function(_$AuthPasswordResetInProgressImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$AuthPasswordResetInProgressImpl implements AuthPasswordResetInProgress {
+  const _$AuthPasswordResetInProgressImpl();
+
+  @override
+  String toString() {
+    return 'AuthState.passwordResetInProgress()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AuthPasswordResetInProgressImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() unauthenticated,
+    required TResult Function() authenticating,
+    required TResult Function(User user) authenticated,
+    required TResult Function(String message) authFailure,
+    required TResult Function() passwordResetInProgress,
+    required TResult Function() passwordResetEmailSent,
+  }) {
+    return passwordResetInProgress();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? unauthenticated,
+    TResult? Function()? authenticating,
+    TResult? Function(User user)? authenticated,
+    TResult? Function(String message)? authFailure,
+    TResult? Function()? passwordResetInProgress,
+    TResult? Function()? passwordResetEmailSent,
+  }) {
+    return passwordResetInProgress?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? unauthenticated,
+    TResult Function()? authenticating,
+    TResult Function(User user)? authenticated,
+    TResult Function(String message)? authFailure,
+    TResult Function()? passwordResetInProgress,
+    TResult Function()? passwordResetEmailSent,
+    required TResult orElse(),
+  }) {
+    if (passwordResetInProgress != null) {
+      return passwordResetInProgress();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(AuthUnauthenticated value) unauthenticated,
+    required TResult Function(AuthAuthenticating value) authenticating,
+    required TResult Function(AuthAuthenticated value) authenticated,
+    required TResult Function(AuthFailure value) authFailure,
+    required TResult Function(AuthPasswordResetInProgress value)
+    passwordResetInProgress,
+    required TResult Function(AuthPasswordResetEmailSent value)
+    passwordResetEmailSent,
+  }) {
+    return passwordResetInProgress(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(AuthUnauthenticated value)? unauthenticated,
+    TResult? Function(AuthAuthenticating value)? authenticating,
+    TResult? Function(AuthAuthenticated value)? authenticated,
+    TResult? Function(AuthFailure value)? authFailure,
+    TResult? Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult? Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
+  }) {
+    return passwordResetInProgress?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(AuthUnauthenticated value)? unauthenticated,
+    TResult Function(AuthAuthenticating value)? authenticating,
+    TResult Function(AuthAuthenticated value)? authenticated,
+    TResult Function(AuthFailure value)? authFailure,
+    TResult Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
+    required TResult orElse(),
+  }) {
+    if (passwordResetInProgress != null) {
+      return passwordResetInProgress(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AuthPasswordResetInProgress implements AuthState {
+  const factory AuthPasswordResetInProgress() =
+      _$AuthPasswordResetInProgressImpl;
+}
+
+/// @nodoc
+abstract class _$$AuthPasswordResetEmailSentImplCopyWith<$Res> {
+  factory _$$AuthPasswordResetEmailSentImplCopyWith(
+    _$AuthPasswordResetEmailSentImpl value,
+    $Res Function(_$AuthPasswordResetEmailSentImpl) then,
+  ) = __$$AuthPasswordResetEmailSentImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AuthPasswordResetEmailSentImplCopyWithImpl<$Res>
+    extends _$AuthStateCopyWithImpl<$Res, _$AuthPasswordResetEmailSentImpl>
+    implements _$$AuthPasswordResetEmailSentImplCopyWith<$Res> {
+  __$$AuthPasswordResetEmailSentImplCopyWithImpl(
+    _$AuthPasswordResetEmailSentImpl _value,
+    $Res Function(_$AuthPasswordResetEmailSentImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$AuthPasswordResetEmailSentImpl implements AuthPasswordResetEmailSent {
+  const _$AuthPasswordResetEmailSentImpl();
+
+  @override
+  String toString() {
+    return 'AuthState.passwordResetEmailSent()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AuthPasswordResetEmailSentImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() unauthenticated,
+    required TResult Function() authenticating,
+    required TResult Function(User user) authenticated,
+    required TResult Function(String message) authFailure,
+    required TResult Function() passwordResetInProgress,
+    required TResult Function() passwordResetEmailSent,
+  }) {
+    return passwordResetEmailSent();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? unauthenticated,
+    TResult? Function()? authenticating,
+    TResult? Function(User user)? authenticated,
+    TResult? Function(String message)? authFailure,
+    TResult? Function()? passwordResetInProgress,
+    TResult? Function()? passwordResetEmailSent,
+  }) {
+    return passwordResetEmailSent?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? unauthenticated,
+    TResult Function()? authenticating,
+    TResult Function(User user)? authenticated,
+    TResult Function(String message)? authFailure,
+    TResult Function()? passwordResetInProgress,
+    TResult Function()? passwordResetEmailSent,
+    required TResult orElse(),
+  }) {
+    if (passwordResetEmailSent != null) {
+      return passwordResetEmailSent();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(AuthUnauthenticated value) unauthenticated,
+    required TResult Function(AuthAuthenticating value) authenticating,
+    required TResult Function(AuthAuthenticated value) authenticated,
+    required TResult Function(AuthFailure value) authFailure,
+    required TResult Function(AuthPasswordResetInProgress value)
+    passwordResetInProgress,
+    required TResult Function(AuthPasswordResetEmailSent value)
+    passwordResetEmailSent,
+  }) {
+    return passwordResetEmailSent(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(AuthUnauthenticated value)? unauthenticated,
+    TResult? Function(AuthAuthenticating value)? authenticating,
+    TResult? Function(AuthAuthenticated value)? authenticated,
+    TResult? Function(AuthFailure value)? authFailure,
+    TResult? Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult? Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
+  }) {
+    return passwordResetEmailSent?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(AuthUnauthenticated value)? unauthenticated,
+    TResult Function(AuthAuthenticating value)? authenticating,
+    TResult Function(AuthAuthenticated value)? authenticated,
+    TResult Function(AuthFailure value)? authFailure,
+    TResult Function(AuthPasswordResetInProgress value)?
+    passwordResetInProgress,
+    TResult Function(AuthPasswordResetEmailSent value)? passwordResetEmailSent,
+    required TResult orElse(),
+  }) {
+    if (passwordResetEmailSent != null) {
+      return passwordResetEmailSent(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AuthPasswordResetEmailSent implements AuthState {
+  const factory AuthPasswordResetEmailSent() = _$AuthPasswordResetEmailSentImpl;
 }

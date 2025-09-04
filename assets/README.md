@@ -64,7 +64,7 @@ flutter pub get
 
 ## Notes
 
-- The current configuration uses Material Design blue (#1976D2) as the primary color
-- Dark theme uses black (#000000) background
+- The current configuration uses black (#000000) as the splash screen background color
+- Dark theme also uses black (#000000) background
 - Assets should be optimized for production use
 - Consider using vector graphics (SVG) for scalable icons where possible

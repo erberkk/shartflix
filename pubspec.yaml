@@ -63,24 +63,24 @@ dependencies:
 
 # Flutter Native Splash Configuration
 flutter_native_splash:
-  color: "#1976D2"
-  image: lib/assets/app-icon.png
+  color: "#000000"
+  image: assets/app-icon.png
   color_dark: "#000000"
-  image_dark: lib/assets/app-icon.png
+  image_dark: assets/app-icon.png
   android_12:
-    image: lib/assets/app-icon.png
-    icon_background_color: "#1976D2"
-    image_dark: lib/assets/app-icon.png
+    image: assets/app-icon.png
+    icon_background_color: "#000000"
+    image_dark: assets/app-icon.png
     icon_background_color_dark: "#000000"
 
 # Flutter Launcher Icons Configuration
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "lib/assets/app-icon.png"
+  image_path: "assets/app-icon.png"
   min_sdk_android: 21
-  adaptive_icon_background: "#1976D2"
-  adaptive_icon_foreground: "lib/assets/app-icon.png"
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/app-icon.png"
   remove_alpha_ios: true
 dev_dependencies:
   flutter_test:
@@ -111,15 +111,16 @@ flutter:
     - .env
     - assets/images/
     - assets/icons/
+    - assets/
 
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: fonts/Roboto-Light.ttf
+          weight: 300
+        - asset: fonts/Roboto-Regular.ttf
+          weight: 400
+        - asset: fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: fonts/Roboto-Bold.ttf
+          weight: 700

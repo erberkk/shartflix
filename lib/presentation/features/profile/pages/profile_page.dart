@@ -7,6 +7,11 @@ import '../../../common/cubit/locale_cubit.dart';
 import '../../../common/cubit/theme_cubit.dart';
 import '../../../common/services/scroll_service.dart';
 import '../../auth/bloc/auth_bloc.dart';
+import '../../../common/widgets/limited_offer_bottom_sheet.dart';
+import '../../../../domain/entities/limited_offer.dart';
+import '../../../common/cubit/limited_offer_cubit.dart';
+import '../../../../app/di.dart';
+import '../../../../data/remote/analytics_service.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -29,6 +34,11 @@ class _ProfilePageState extends State<ProfilePage>
     super.initState();
     // Register scroll controller with ScrollService
     _scrollService.registerController(_pageKey, _scrollController);
+    
+    // Check for limited offers when profile page loads
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<LimitedOfferCubit>().checkLimitedOffer();
+    });
   }
 
   @override
@@ -52,7 +62,7 @@ class _ProfilePageState extends State<ProfilePage>
               SnackBar(
                 content: Text(state.error!),
                 action: SnackBarAction(
-                  label: 'Dismiss',
+                  label: l10n.dismiss,
                   onPressed: () {
                     context.read<ProfileBloc>().add(
                       const ProfileEvent.clearError(),
@@ -97,6 +107,11 @@ class _ProfilePageState extends State<ProfilePage>
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // Limited Offer Button
+                      _buildLimitedOfferButton(context, l10n),
+
+                      const SizedBox(height: 24),
+
                       // Settings Section
                       _buildSettingsSection(context, l10n),
 
@@ -222,7 +237,7 @@ class _ProfilePageState extends State<ProfilePage>
 
           // User Info
           Text(
-            state.user?.displayName ?? 'Anonymous User',
+            state.user?.displayName ?? l10n.anonymousUser,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
               color: Theme.of(context).colorScheme.onSurface,
               fontWeight: FontWeight.bold,
@@ -340,7 +355,7 @@ class _ProfilePageState extends State<ProfilePage>
           children: [
             ListTile(
               leading: const Icon(Icons.photo_library),
-              title: const Text('Choose from Gallery'),
+              title: Text(AppLocalizations.of(context)!.chooseFromGallery),
               onTap: () {
                 Navigator.pop(context);
                 profileBloc.pickAndUploadProfilePhoto();
@@ -348,7 +363,7 @@ class _ProfilePageState extends State<ProfilePage>
             ),
             ListTile(
               leading: const Icon(Icons.camera_alt),
-              title: const Text('Take Photo'),
+              title: Text(AppLocalizations.of(context)!.takePhoto),
               onTap: () {
                 Navigator.pop(context);
                 profileBloc.takeAndUploadProfilePhoto();
@@ -464,7 +479,7 @@ class _ProfilePageState extends State<ProfilePage>
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text('Cancel'),
+              child: Text(l10n.cancel),
             ),
             TextButton(
               onPressed: () {
@@ -641,11 +656,11 @@ class _ProfilePageState extends State<ProfilePage>
       context: context,
       builder: (BuildContext dialogContext) => AlertDialog(
         title: Text(l10n.logout),
-        content: const Text('Are you sure you want to logout?'),
+        content: Text(l10n.areYouSureLogout),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () {
@@ -657,6 +672,117 @@ class _ProfilePageState extends State<ProfilePage>
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildLimitedOfferButton(BuildContext context, AppLocalizations l10n) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.red.withValues(alpha: 0.2),
+            blurRadius: 15,
+            spreadRadius: 2,
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () => _showLimitedOffer(context, l10n),
+          borderRadius: BorderRadius.circular(16),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Colors.red, Colors.redAccent],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Row(
+              children: [
+                // Diamond icon with subtle glow
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Icon(
+                    Icons.diamond,
+                    color: Colors.white,
+                    size: 28,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.limitedOfferTitle,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.limitedOfferSubtitle,
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.9),
+                          fontSize: 14,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.arrow_forward_ios,
+                  color: Colors.white,
+                  size: 20,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showLimitedOffer(BuildContext context, AppLocalizations l10n) async {
+    // Show the limited offer bottom sheet immediately with placeholder data
+    final languageCode = context.read<LocaleCubit>().state.locale.languageCode;
+
+    const mockOffer = LimitedOffer(
+      enabled: true,
+      titleEn: 'Limited Time Offer!',
+      titleTr: 'Sınırlı Süre Teklifi!',
+      bodyEn: 'Choose the best package and enjoy special discounts!',
+      bodyTr: 'En iyi paketi seçin ve özel indirimlerden yararlanın!',
+      ctaEn: 'Get Premium Now',
+      ctaTr: 'Premium Al',
+      deepLink: null,
+      oncePerDay: false,
+      createdAt: null,
+      updatedAt: null,
+    );
+
+    await LimitedOfferBottomSheet.show(
+      context: context,
+      offer: mockOffer,
+      languageCode: languageCode,
+      analyticsService: getIt<AnalyticsService>(),
+      onCTAPressed: () {
+        debugPrint('Limited offer CTA pressed from profile page');
+      },
+      onDismissed: () {
+        debugPrint('Limited offer dismissed from profile page');
+      },
     );
   }
 }

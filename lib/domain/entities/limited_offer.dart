@@ -1,4 +1,39 @@
 import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
+
+class Package extends Equatable {
+  const Package({
+    required this.id,
+    required this.name,
+    required this.price,
+    required this.originalPrice,
+    required this.features,
+    required this.icon,
+    required this.isPopular,
+    this.discount,
+  });
+
+  final String id;
+  final String name;
+  final double price;
+  final double originalPrice;
+  final List<String> features;
+  final IconData icon;
+  final bool isPopular;
+  final String? discount;
+
+  @override
+  List<Object?> get props => [
+    id,
+    name,
+    price,
+    originalPrice,
+    features,
+    icon,
+    isPopular,
+    discount,
+  ];
+}
 
 class LimitedOffer extends Equatable {
   const LimitedOffer({

@@ -149,4 +149,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tagline => 'Your Movie Companion';
+
+  @override
+  String get or => 'or';
+
+  @override
+  String get createAccountCta => 'Create Account';
+
+  @override
+  String get forgotPassword => 'Forgot Password?';
+
+  @override
+  String get forgotPasswordComingSoon => 'Forgot password feature coming soon';
+
+  @override
+  String get termsNotice =>
+      'By creating an account, you agree to our Terms of Service and Privacy Policy.';
+
+  @override
+  String get alreadyHaveAccountSignIn => 'Already have an account? Sign In';
+
+  @override
+  String get dismiss => 'Dismiss';
+
+  @override
+  String get loadingMovies => 'Loading movies...';
+
+  @override
+  String get noMoviesFound => 'No movies found';
+
+  @override
+  String get pullToRefresh => 'Pull down to refresh and try again';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get noMoreMovies => 'No more movies to load';
+
+  @override
+  String get loadingFavorites => 'Loading favorites...';
+
+  @override
+  String get noFavoritesYet => 'No favorites yet';
+
+  @override
+  String get moviesYouMarkFavorites =>
+      'Movies you mark as favorites will appear here';
+
+  @override
+  String get refreshingFavorites => 'Refreshing favorites...';
+
+  @override
+  String get errorLoadingFavorites => 'Error loading favorites';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get anonymousUser => 'Anonymous User';
+
+  @override
+  String get chooseFromGallery => 'Choose from Gallery';
+
+  @override
+  String get takePhoto => 'Take Photo';
+
+  @override
+  String get areYouSureLogout => 'Are you sure you want to logout?';
+
+  @override
+  String get limitedOfferSubtitle => 'Don\'t miss special discounts!';
+
+  @override
+  String get loadingOffer => 'Loading offer...';
+
+  @override
+  String get failedToLoadOffer => 'Failed to load offer';
+
+  @override
+  String get passwordResetEmailSent =>
+      'Password reset email sent. Check your inbox.';
+
+  @override
+  String get pleaseEnterYourEmailAddress => 'Please enter your email address.';
+
+  @override
+  String get pleaseEnterValidEmailAddress =>
+      'Please enter a valid email address.';
+
+  @override
+  String get failedToSendResetEmail =>
+      'Failed to send reset email. Please try again.';
 }

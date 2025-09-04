@@ -129,76 +129,91 @@ class AppTheme {
       fontSize: 32,
       fontWeight: FontWeight.bold,
       letterSpacing: -0.5,
+      fontFamily: 'Roboto',
     ),
     displayMedium: TextStyle(
       fontSize: 28,
       fontWeight: FontWeight.bold,
       letterSpacing: -0.5,
+      fontFamily: 'Roboto',
     ),
     displaySmall: TextStyle(
       fontSize: 24,
       fontWeight: FontWeight.w600,
       letterSpacing: -0.25,
+      fontFamily: 'Roboto',
     ),
     headlineLarge: TextStyle(
       fontSize: 22,
       fontWeight: FontWeight.w600,
       letterSpacing: -0.25,
+      fontFamily: 'Roboto',
     ),
     headlineMedium: TextStyle(
       fontSize: 20,
       fontWeight: FontWeight.w500,
       letterSpacing: 0,
+      fontFamily: 'Roboto',
     ),
     headlineSmall: TextStyle(
       fontSize: 18,
       fontWeight: FontWeight.w500,
       letterSpacing: 0,
+      fontFamily: 'Roboto',
     ),
     titleLarge: TextStyle(
       fontSize: 16,
       fontWeight: FontWeight.w500,
       letterSpacing: 0.15,
+      fontFamily: 'Roboto',
     ),
     titleMedium: TextStyle(
       fontSize: 14,
       fontWeight: FontWeight.w500,
       letterSpacing: 0.1,
+      fontFamily: 'Roboto',
     ),
     titleSmall: TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w500,
       letterSpacing: 0.1,
+      fontFamily: 'Roboto',
     ),
     bodyLarge: TextStyle(
       fontSize: 16,
       fontWeight: FontWeight.w400,
       letterSpacing: 0.5,
+      fontFamily: 'Roboto',
     ),
     bodyMedium: TextStyle(
       fontSize: 14,
       fontWeight: FontWeight.w400,
       letterSpacing: 0.25,
+      fontFamily: 'Roboto',
     ),
     bodySmall: TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w400,
       letterSpacing: 0.4,
+      fontFamily: 'Roboto',
     ),
     labelLarge: TextStyle(
       fontSize: 14,
       fontWeight: FontWeight.w500,
       letterSpacing: 0.1,
+      fontFamily: 'Roboto',
     ),
     labelMedium: TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w500,
       letterSpacing: 0.5,
+      fontFamily: 'Roboto',
     ),
     labelSmall: TextStyle(
       fontSize: 11,
       fontWeight: FontWeight.w500,
       letterSpacing: 0.5,
+      fontFamily: 'Roboto',
     ),
   );
 
@@ -227,6 +242,7 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Roboto',
       colorScheme: colorScheme,
       textTheme: textTheme,
       scaffoldBackgroundColor: colorScheme.surface,
@@ -293,6 +309,7 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Roboto',
       colorScheme: colorScheme,
       textTheme: textTheme,
       scaffoldBackgroundColor: colorScheme.surface,

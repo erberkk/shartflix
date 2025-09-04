@@ -10,4 +10,8 @@ class AuthState with _$AuthState {
       AuthAuthenticated;
 
   const factory AuthState.authFailure({required String message}) = AuthFailure;
+
+  const factory AuthState.passwordResetInProgress() = AuthPasswordResetInProgress;
+
+  const factory AuthState.passwordResetEmailSent() = AuthPasswordResetEmailSent;
 }

@@ -70,6 +70,9 @@ class AppRouter {
                     BlocProvider(
                       create: (context) => getIt<LimitedOfferCubit>(),
                     ),
+                    BlocProvider(
+                      create: (context) => getIt<ProfileBloc>(),
+                    ),
                   ],
                   child: const HomePage(),
                 ),
@@ -95,8 +98,11 @@ class AppRouter {
               GoRoute(
                 path: profile,
                 name: 'profile',
-                builder: (context, state) => BlocProvider(
-                  create: (context) => getIt<ProfileBloc>(),
+                builder: (context, state) => MultiBlocProvider(
+                  providers: [
+                    BlocProvider(create: (context) => getIt<ProfileBloc>()),
+                    BlocProvider(create: (context) => getIt<LimitedOfferCubit>()),
+                  ],
                   child: const ProfilePage(),
                 ),
               ),

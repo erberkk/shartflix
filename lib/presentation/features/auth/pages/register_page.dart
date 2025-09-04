@@ -77,7 +77,7 @@ class _RegisterPageState extends State<RegisterPage> {
       ),
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-          state.when(
+          state.maybeWhen(
             unauthenticated: () {},
             authenticating: () {},
             authenticated: (user) {
@@ -94,6 +94,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
               );
             },
+            orElse: () {},
           );
         },
         child: Padding(
@@ -108,7 +109,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
                   // App Title
                   Text(
-                    'Join ${l10n.appTitle}',
+                    l10n.joinApp,
                     style: Theme.of(context).textTheme.displaySmall?.copyWith(
                       color: Theme.of(context).colorScheme.primary,
                     ),
@@ -298,7 +299,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Text(
-                          'or',
+                          l10n.or,
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
                                 color: Theme.of(
@@ -319,9 +320,9 @@ class _RegisterPageState extends State<RegisterPage> {
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
-                    child: const Text(
-                      'Already have an account? Sign In',
-                      style: TextStyle(fontSize: 16),
+                    child: Text(
+                      l10n.alreadyHaveAccountSignIn,
+                      style: const TextStyle(fontSize: 16),
                     ),
                   ),
 

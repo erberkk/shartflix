@@ -73,7 +73,7 @@ class _LoginPageState extends State<LoginPage> {
       ),
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-          state.when(
+          state.maybeWhen(
             unauthenticated: () {},
             authenticating: () {},
             authenticated: (user) {
@@ -90,6 +90,20 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               );
             },
+            orElse: () {},
+          );
+
+          state.maybeWhen(
+            passwordResetEmailSent: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(l10n.passwordResetEmailSent),
+                  backgroundColor: Colors.green,
+                  behavior: SnackBarBehavior.floating,
+                ),
+              );
+            },
+            orElse: () {},
           );
         },
         child: Padding(
@@ -101,12 +115,11 @@ class _LoginPageState extends State<LoginPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 // App Title
-                Text(
-                  l10n.appTitle,
-                  style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  textAlign: TextAlign.center,
+                Image.asset(
+                  'assets/app-icon.png',
+                  width: 120,
+                  height: 120,
+                  fit: BoxFit.contain,
                 ),
 
                 const SizedBox(height: 8),
@@ -215,7 +228,7 @@ class _LoginPageState extends State<LoginPage> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
-                        'or',
+                        l10n.or,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
@@ -233,10 +246,7 @@ class _LoginPageState extends State<LoginPage> {
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
-                  child: Text(
-                    'Create Account',
-                    style: const TextStyle(fontSize: 16),
-                  ),
+                  child: Text(l10n.createAccountCta, style: const TextStyle(fontSize: 16)),
                 ),
 
                 const SizedBox(height: 16),
@@ -244,15 +254,34 @@ class _LoginPageState extends State<LoginPage> {
                 // Forgot Password Link
                 TextButton(
                   onPressed: () {
-                    // TODO: Implement forgot password
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Forgot password feature coming soon'),
-                        behavior: SnackBarBehavior.floating,
-                      ),
+                    final email = _emailController.text.trim();
+                    if (email.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(l10n.pleaseEnterYourEmailAddress),
+                          backgroundColor: Colors.red,
+                          behavior: SnackBarBehavior.floating,
+                        ),
+                      );
+                      return;
+                    }
+                    final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+                    if (!emailRegex.hasMatch(email)) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(l10n.pleaseEnterValidEmailAddress),
+                          backgroundColor: Colors.red,
+                          behavior: SnackBarBehavior.floating,
+                        ),
+                      );
+                      return;
+                    }
+
+                    context.read<AuthBloc>().add(
+                      AuthEvent.passwordResetRequested(email: email),
                     );
                   },
-                  child: const Text('Forgot Password?'),
+                  child: Text(l10n.forgotPassword),
                 ),
               ],
             ),

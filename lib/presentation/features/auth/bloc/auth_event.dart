@@ -19,4 +19,9 @@ class AuthEvent with _$AuthEvent {
       AuthStatusChanged;
 
   const factory AuthEvent.checkAuthStatus() = AuthCheckStatus;
+
+  const factory AuthEvent.passwordResetRequested({
+    required String email,
+  }) = PasswordResetRequested;
+
 }

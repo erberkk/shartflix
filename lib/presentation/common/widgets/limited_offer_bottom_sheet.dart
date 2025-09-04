@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../../../domain/entities/limited_offer.dart';
 import '../../../data/remote/analytics_service.dart';
 
@@ -33,7 +32,7 @@ class LimitedOfferBottomSheet extends StatefulWidget {
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
-      barrierColor: Colors.black.withValues(alpha: 0.5),
+      barrierColor: Colors.black.withValues(alpha: 0.7),
       builder: (context) => LimitedOfferBottomSheet(
         offer: offer,
         languageCode: languageCode,
@@ -53,19 +52,74 @@ class _LimitedOfferBottomSheetState extends State<LimitedOfferBottomSheet>
     with TickerProviderStateMixin {
   late AnimationController _slideController;
   late AnimationController _fadeController;
+  late AnimationController _packageController;
   late Animation<Offset> _slideAnimation;
   late Animation<double> _fadeAnimation;
+  late Animation<double> _packageAnimation;
+
+  // Sample packages data
+  late final List<Package> _packages;
 
   @override
   void initState() {
     super.initState();
+    _initializePackages();
+    _initializeAnimations();
+    _logOfferViewed();
+  }
 
+  void _initializePackages() {
+    _packages = [
+      Package(
+        id: 'basic',
+        name: widget.languageCode == 'tr' ? 'Temel Paket' : 'Basic Package',
+        price: 29.99,
+        originalPrice: 49.99,
+        features: widget.languageCode == 'tr' 
+          ? ['HD Kalite', '2 Cihaz', 'Reklamsız İzleme']
+          : ['HD Quality', '2 Devices', 'Ad-Free Viewing'],
+        icon: Icons.star_outline,
+        isPopular: false,
+        discount: '40%',
+      ),
+      Package(
+        id: 'premium',
+        name: widget.languageCode == 'tr' ? 'Premium Paket' : 'Premium Package',
+        price: 49.99,
+        originalPrice: 79.99,
+        features: widget.languageCode == 'tr'
+          ? ['4K Kalite', '4 Cihaz', 'Reklamsız İzleme', 'Özel İçerik']
+          : ['4K Quality', '4 Devices', 'Ad-Free Viewing', 'Exclusive Content'],
+        icon: Icons.star_half,
+        isPopular: true,
+        discount: '38%',
+      ),
+      Package(
+        id: 'ultimate',
+        name: widget.languageCode == 'tr' ? 'Ultimate Paket' : 'Ultimate Package',
+        price: 79.99,
+        originalPrice: 129.99,
+        features: widget.languageCode == 'tr'
+          ? ['8K Kalite', 'Sınırsız Cihaz', 'Reklamsız İzleme', 'Özel İçerik', 'Öncelikli Destek']
+          : ['8K Quality', 'Unlimited Devices', 'Ad-Free Viewing', 'Exclusive Content', 'Priority Support'],
+        icon: Icons.star,
+        isPopular: false,
+        discount: '38%',
+      ),
+    ];
+  }
+
+  void _initializeAnimations() {
     _slideController = AnimationController(
-      duration: const Duration(milliseconds: 400),
+      duration: const Duration(milliseconds: 600),
       vsync: this,
     );
     _fadeController = AnimationController(
-      duration: const Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 400),
+      vsync: this,
+    );
+    _packageController = AnimationController(
+      duration: const Duration(milliseconds: 800),
       vsync: this,
     );
 
@@ -78,123 +132,214 @@ class _LimitedOfferBottomSheetState extends State<LimitedOfferBottomSheet>
       CurvedAnimation(parent: _fadeController, curve: Curves.easeInOut),
     );
 
+    _packageAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _packageController, curve: Curves.easeOut),
+    );
+
     _fadeController.forward();
     _slideController.forward();
-
-    _logOfferViewed();
+    
+    // Delay package animation for staggered effect
+    Future.delayed(const Duration(milliseconds: 300), () {
+      if (mounted) {
+        _packageController.forward();
+      }
+    });
   }
 
   @override
   void dispose() {
     _slideController.dispose();
     _fadeController.dispose();
+    _packageController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
     return FadeTransition(
       opacity: _fadeAnimation,
       child: Container(
-        color: Colors.black.withValues(alpha: 0.5),
+        color: Colors.black.withValues(alpha: 0.7),
         child: SlideTransition(
           position: _slideAnimation,
           child: DraggableScrollableSheet(
-            initialChildSize: 0.45,
-            minChildSize: 0.35,
-            maxChildSize: 0.7,
+            initialChildSize: 0.75,
+            minChildSize: 0.6,
+            maxChildSize: 0.9,
             builder: (context, scrollController) {
               return Container(
-                decoration: BoxDecoration(
-                  color: colorScheme.surface,
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(24),
+                decoration: const BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(32),
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.1),
-                      blurRadius: 20,
-                      offset: const Offset(0, -5),
-                    ),
-                  ],
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     // Drag handle
                     Container(
-                      width: 40,
-                      height: 4,
-                      margin: const EdgeInsets.symmetric(vertical: 16),
+                      width: 50,
+                      height: 5,
+                      margin: const EdgeInsets.symmetric(vertical: 20),
                       decoration: BoxDecoration(
-                        color: colorScheme.onSurface.withValues(alpha: 0.3),
-                        borderRadius: BorderRadius.circular(2),
+                        color: Colors.grey[600],
+                        borderRadius: BorderRadius.circular(3),
                       ),
                     ),
 
-                    // Content
+                    // Header
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Column(
+                        children: [
+                          // Fire icon with glow effect
+                          Container(
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              gradient: const LinearGradient(
+                                colors: [Colors.red, Colors.orange],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
+                              borderRadius: BorderRadius.circular(20),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.red.withValues(alpha: 0.4),
+                                  blurRadius: 20,
+                                  spreadRadius: 2,
+                                ),
+                              ],
+                            ),
+                            child: const Icon(
+                              Icons.local_fire_department,
+                              color: Colors.white,
+                              size: 32,
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+
+                          // Title
+                          Text(
+                            widget.languageCode == 'tr' 
+                              ? 'Sınırlı Süre Teklifi!'
+                              : 'Limited Time Offer!',
+                            style: const TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 12),
+
+                          // Subtitle
+                          Text(
+                            widget.languageCode == 'tr'
+                              ? 'En iyi paketi seçin ve özel indirimlerden yararlanın!'
+                              : 'Choose the best package and enjoy special discounts!',
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.grey[400],
+                              height: 1.4,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 32),
+
+                    // Packages
                     Expanded(
-                      child: SingleChildScrollView(
+                      child: ListView.builder(
                         controller: scrollController,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 8,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _buildOfferIcon(theme, colorScheme),
-                            const SizedBox(height: 20),
-
-                            // Title
-                            Text(
-                              widget.offer.getLocalizedTitle(
-                                widget.languageCode,
-                              ),
-                              style: theme.textTheme.headlineSmall?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: colorScheme.onSurface,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 12),
-
-                            // Body
-                            Text(
-                              widget.offer.getLocalizedBody(
-                                widget.languageCode,
-                              ),
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                height: 1.4,
-                                color: colorScheme.onSurface.withValues(
-                                  alpha: 0.8,
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        itemCount: _packages.length,
+                        itemBuilder: (context, index) {
+                          final package = _packages[index];
+                          return AnimatedBuilder(
+                            animation: _packageAnimation,
+                            builder: (context, child) {
+                              // Clamp values to prevent overflow
+                              final clampedValue = _packageAnimation.value.clamp(0.0, 1.0);
+                              return Transform.scale(
+                                scale: clampedValue,
+                                child: Opacity(
+                                  opacity: clampedValue,
+                                  child: _buildPackageCard(package, index),
                                 ),
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 24),
+                              );
+                            },
+                          );
+                        },
+                      ),
+                    ),
 
-                            // CTA Button
-                            _buildCTAButton(theme, colorScheme),
-                            const SizedBox(height: 16),
-
-                            // Close button
-                            TextButton(
-                              onPressed: _onDismiss,
-                              child: Text(
-                                widget.languageCode == 'tr' ? 'Kapat' : 'Close',
-                                style: TextStyle(
-                                  color: colorScheme.onSurface.withValues(
-                                    alpha: 0.6,
+                    // Action buttons
+                    Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        children: [
+                          // Buy button
+                          SizedBox(
+                            width: double.infinity,
+                            height: 56,
+                            child: ElevatedButton(
+                              onPressed: () {
+                                // No action - just visual as requested
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      widget.languageCode == 'tr' 
+                                        ? 'Özellik yakında gelecek!'
+                                        : 'Feature coming soon!'
+                                    ),
+                                    backgroundColor: Colors.red,
                                   ),
+                                );
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.red,
+                                foregroundColor: Colors.white,
+                                elevation: 8,
+                                shadowColor: Colors.red.withValues(alpha: 0.4),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
                                 ),
                               ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.shopping_cart, size: 24),
+                                  const SizedBox(width: 12),
+                                  Text(
+                                    widget.languageCode == 'tr' ? 'Satın Al' : 'Buy Now',
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ],
-                        ),
+                          ),
+                          const SizedBox(height: 16),
+
+                          // Cancel button
+                          TextButton(
+                            onPressed: _onDismiss,
+                            child: Text(
+                              widget.languageCode == 'tr' ? 'İptal' : 'Cancel',
+                              style: TextStyle(
+                                color: Colors.grey[400],
+                                fontSize: 16,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -207,72 +352,161 @@ class _LimitedOfferBottomSheetState extends State<LimitedOfferBottomSheet>
     );
   }
 
-  Widget _buildOfferIcon(ThemeData theme, ColorScheme colorScheme) {
+  Widget _buildPackageCard(Package package, int index) {
     return Container(
-      width: 80,
-      height: 80,
+      margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            colorScheme.primary.withValues(alpha: 0.2),
-            colorScheme.primary.withValues(alpha: 0.1),
-          ],
+          colors: package.isPopular 
+            ? [Colors.red.withValues(alpha: 0.1), Colors.red.withValues(alpha: 0.05)]
+            : [Colors.grey[900]!, Colors.grey[800]!],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
-      ),
-      child: Icon(
-        Icons.local_offer_rounded,
-        size: 40,
-        color: colorScheme.primary,
-      ),
-    );
-  }
-
-  Widget _buildCTAButton(ThemeData theme, ColorScheme colorScheme) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: _onCTAPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: colorScheme.primary,
-          foregroundColor: colorScheme.onPrimary,
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+        border: package.isPopular 
+          ? Border.all(color: Colors.red, width: 2)
+          : null,
+        boxShadow: [
+          BoxShadow(
+            color: package.isPopular 
+              ? Colors.red.withValues(alpha: 0.2)
+              : Colors.black.withValues(alpha: 0.3),
+            blurRadius: 15,
+            offset: const Offset(0, 5),
           ),
-          elevation: 2,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              widget.offer.getLocalizedCta(widget.languageCode),
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ],
+      ),
+      child: Stack(
+        children: [
+          // Popular badge
+          if (package.isPopular)
+            Positioned(
+              top: 16,
+              right: 16,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: Colors.red,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  widget.languageCode == 'tr' ? 'POPÜLER' : 'POPULAR',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
             ),
-            const SizedBox(width: 8),
-            Icon(Icons.arrow_forward_rounded, size: 20),
-          ],
-        ),
+
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Package header
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: package.isPopular 
+                          ? Colors.red.withValues(alpha: 0.2)
+                          : Colors.grey[700],
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(
+                        package.icon,
+                        color: package.isPopular ? Colors.red : Colors.white,
+                        size: 24,
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            package.name,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                          if (package.discount != null)
+                            Text(
+                              '${package.discount} İndirim',
+                              style: TextStyle(
+                                color: Colors.red[400],
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 20),
+
+                // Price section
+                Row(
+                  children: [
+                    Text(
+                      '\$${package.price.toStringAsFixed(2)}',
+                      style: const TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      '\$${package.originalPrice.toStringAsFixed(2)}',
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.grey[500],
+                        decoration: TextDecoration.lineThrough,
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 20),
+
+                // Features
+                ...package.features.map((feature) => Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.check_circle,
+                        color: Colors.red[400],
+                        size: 20,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          feature,
+                          style: TextStyle(
+                            color: Colors.grey[300],
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )),
+              ],
+            ),
+          ),
+        ],
       ),
     );
-  }
-
-  void _onCTAPressed() {
-    _logOfferClicked();
-    widget.onCTAPressed?.call();
-
-    final deepLink = widget.offer.deepLink;
-    // ⬇️ Önce sheet’i kapat, sonra navigate et
-    Navigator.of(context).pop();
-    if (deepLink != null && deepLink.isNotEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _handleDeepLink(deepLink);
-      });
-    }
-
-    widget.onDismissed?.call();
   }
 
   void _onDismiss() {
@@ -280,44 +514,15 @@ class _LimitedOfferBottomSheetState extends State<LimitedOfferBottomSheet>
     Navigator.of(context).pop();
   }
 
-  void _handleDeepLink(String deepLink) {
-    try {
-      if (deepLink.startsWith('/')) {
-        context.go(deepLink);
-      } else if (deepLink.startsWith('http')) {
-        debugPrint('External URL: $deepLink');
-      } else {
-        debugPrint('Custom deep link: $deepLink');
-      }
-    } catch (e) {
-      debugPrint('Error handling deep link: $e');
-    }
-  }
-
   void _logOfferViewed() {
     try {
       widget.analyticsService.logLimitedOfferViewed(
-        // Not: mümkünse offer.id gibi stabil bir id kullan
         offerId: 'limited_offer_${DateTime.now().millisecondsSinceEpoch}',
         offerTitle: widget.offer.getLocalizedTitle(widget.languageCode),
         language: widget.languageCode,
       );
     } catch (e) {
       debugPrint('Error logging offer viewed: $e');
-    }
-  }
-
-  void _logOfferClicked() {
-    try {
-      widget.analyticsService.logLimitedOfferClicked(
-        offerId: 'limited_offer_${DateTime.now().millisecondsSinceEpoch}',
-        offerTitle: widget.offer.getLocalizedTitle(widget.languageCode),
-        ctaText: widget.offer.getLocalizedCta(widget.languageCode),
-        language: widget.languageCode,
-        deepLink: widget.offer.deepLink,
-      );
-    } catch (e) {
-      debugPrint('Error logging offer clicked: $e');
     }
   }
 }

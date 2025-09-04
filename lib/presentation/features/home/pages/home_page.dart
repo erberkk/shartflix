@@ -12,6 +12,8 @@ import '../../../common/services/scroll_service.dart';
 import '../../../common/cubit/limited_offer_cubit.dart';
 import '../../../common/cubit/locale_cubit.dart';
 import '../../../../data/remote/analytics_service.dart';
+import '../../profile/bloc/profile_bloc.dart';
+import 'dart:convert';
 import '../../../../app/di.dart';
 import '../../../../domain/entities/limited_offer.dart';
 import '../../auth/bloc/auth_bloc.dart';
@@ -105,7 +107,72 @@ class _HomePageState extends State<HomePage>
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
+      appBar: AppBar(
+        centerTitle: false,
+        titleSpacing: 16,
+        elevation: 0,
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        surfaceTintColor: Colors.transparent,
+        title: BlocBuilder<ProfileBloc, ProfileState>(
+          builder: (context, authState) {
+            final profileState = context.read<ProfileBloc>().state;
+            String displayName = l10n.anonymousUser;
+            String? photoData = profileState.user?.photoData;
+            if ((profileState.user?.displayName ?? '').trim().isNotEmpty) {
+              displayName = profileState.user!.displayName!.trim();
+            }
+
+            final containerColor = Theme.of(context).colorScheme.surface;
+            final outline = Theme.of(context).colorScheme.outline;
+
+            return Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              decoration: BoxDecoration(
+                color: containerColor,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: outline.withValues(alpha: 0.5)),
+              ),
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(22),
+                    child: Container(
+                      width: 44,
+                      height: 44,
+                      color: Theme.of(context).colorScheme.outline,
+                      child: (photoData != null && photoData.contains(','))
+                          ? Image.memory(
+                              const Base64Decoder().convert(photoData.split(',')[1]),
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) => Icon(
+                                Icons.person,
+                                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                              ),
+                            )
+                          : Icon(
+                              Icons.person,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            ),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      displayName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
       body: MultiBlocListener(
         listeners: [
           BlocListener<LimitedOfferCubit, LimitedOfferState>(
@@ -135,7 +202,7 @@ class _HomePageState extends State<HomePage>
                 SnackBar(
                   content: Text(state.error!),
                   action: SnackBarAction(
-                    label: 'Dismiss',
+                    label: l10n.dismiss,
                     onPressed: () {
                       context.read<HomeBloc>().add(
                         const HomeEvent.clearError(),
@@ -148,14 +215,14 @@ class _HomePageState extends State<HomePage>
           },
           builder: (context, state) {
             if (state.isLoading && state.items.isEmpty) {
-              return const LoadingWidget(message: 'Loading movies...');
+              return LoadingWidget(message: l10n.loadingMovies);
             }
 
             if (state.items.isEmpty && !state.isLoading) {
               return EmptyStateWidget(
-                title: 'No movies found',
-                subtitle: 'Pull down to refresh and try again',
-                actionLabel: 'Refresh',
+                title: l10n.noMoviesFound,
+                subtitle: l10n.pullToRefresh,
+                actionLabel: l10n.refresh,
                 onActionPressed: () {
                   context.read<HomeBloc>().add(const HomeEvent.refreshed());
                 },
@@ -269,7 +336,7 @@ class _HomePageState extends State<HomePage>
                             padding: const EdgeInsets.all(16.0),
                             child: Center(
                               child: Text(
-                                'No more movies to load',
+                                l10n.noMoreMovies,
                                 style: Theme.of(context).textTheme.bodyMedium
                                     ?.copyWith(color: Colors.grey[600]),
                               ),

@@ -40,12 +40,14 @@ class LimitedOfferService {
           .get();
 
       if (!docSnapshot.exists) {
-        return null;
+        // Return mock data when no Firebase data exists
+        return _getMockLimitedOffer();
       }
 
       final data = docSnapshot.data();
       if (data == null) {
-        return null;
+        // Return mock data when Firebase data is null
+        return _getMockLimitedOffer();
       }
 
       final dto = LimitedOfferDto.fromJson(data);
@@ -65,7 +67,8 @@ class LimitedOfferService {
             'user_id': _currentUserId,
           },
         );
-        return null;
+        // Return mock data when Firebase is not available
+        return _getMockLimitedOffer();
       }
 
       // Log limited offer configuration fetch error
@@ -81,8 +84,26 @@ class LimitedOfferService {
         error: e,
         stackTrace: stackTrace,
       );
-      return null;
+      // Return mock data when there's an error
+      return _getMockLimitedOffer();
     }
+  }
+
+  /// Returns mock limited offer data for development and fallback purposes
+  LimitedOffer _getMockLimitedOffer() {
+    return const LimitedOffer(
+      enabled: true,
+      titleEn: 'Limited Time Offer!',
+      titleTr: 'Sınırlı Süre Teklifi!',
+      bodyEn: 'Choose the best package and enjoy special discounts!',
+      bodyTr: 'En iyi paketi seçin ve özel indirimlerden yararlanın!',
+      ctaEn: 'Get Premium Now',
+      ctaTr: 'Premium Al',
+      deepLink: null,
+      oncePerDay: false, // Disabled for development - always show
+      createdAt: null,
+      updatedAt: null,
+    );
   }
 
   Future<bool> shouldShowOffer(LimitedOffer offer) async {

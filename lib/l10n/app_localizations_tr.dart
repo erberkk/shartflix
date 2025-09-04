@@ -148,4 +148,96 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tagline => 'Film Arkadaşınız';
+
+  @override
+  String get or => 'veya';
+
+  @override
+  String get createAccountCta => 'Hesap Oluştur';
+
+  @override
+  String get forgotPassword => 'Şifrenizi mi unuttunuz?';
+
+  @override
+  String get forgotPasswordComingSoon => 'Şifre sıfırlama özelliği yakında';
+
+  @override
+  String get termsNotice =>
+      'Hesap oluşturarak Hizmet Şartlarımızı ve Gizlilik Politikamızı kabul etmiş olursunuz.';
+
+  @override
+  String get alreadyHaveAccountSignIn => 'Zaten hesabınız var mı? Giriş Yapın';
+
+  @override
+  String get dismiss => 'Kapat';
+
+  @override
+  String get loadingMovies => 'Filmler yükleniyor...';
+
+  @override
+  String get noMoviesFound => 'Film bulunamadı';
+
+  @override
+  String get pullToRefresh => 'Yenilemek için aşağı çekin ve tekrar deneyin';
+
+  @override
+  String get refresh => 'Yenile';
+
+  @override
+  String get noMoreMovies => 'Yüklenecek başka film yok';
+
+  @override
+  String get loadingFavorites => 'Favoriler yükleniyor...';
+
+  @override
+  String get noFavoritesYet => 'Henüz favori yok';
+
+  @override
+  String get moviesYouMarkFavorites =>
+      'Favori işareti koyduğunuz filmler burada görünecek';
+
+  @override
+  String get refreshingFavorites => 'Favoriler yenileniyor...';
+
+  @override
+  String get errorLoadingFavorites => 'Favoriler yüklenirken hata oluştu';
+
+  @override
+  String get retry => 'Tekrar dene';
+
+  @override
+  String get anonymousUser => 'Anonim Kullanıcı';
+
+  @override
+  String get chooseFromGallery => 'Galeriden Seç';
+
+  @override
+  String get takePhoto => 'Fotoğraf Çek';
+
+  @override
+  String get areYouSureLogout => 'Çıkış yapmak istediğinize emin misiniz?';
+
+  @override
+  String get limitedOfferSubtitle => 'Özel indirimleri kaçırma!';
+
+  @override
+  String get loadingOffer => 'Teklif yükleniyor...';
+
+  @override
+  String get failedToLoadOffer => 'Teklif yüklenemedi';
+
+  @override
+  String get passwordResetEmailSent =>
+      'Şifre sıfırlama e-postası gönderildi. Gelen kutunuzu kontrol edin.';
+
+  @override
+  String get pleaseEnterYourEmailAddress => 'Lütfen e-posta adresinizi girin.';
+
+  @override
+  String get pleaseEnterValidEmailAddress =>
+      'Lütfen geçerli bir e-posta adresi girin.';
+
+  @override
+  String get failedToSendResetEmail =>
+      'Sıfırlama e-postası gönderilemedi. Lütfen tekrar deneyin.';
 }
