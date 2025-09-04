@@ -101,6 +101,39 @@ class _HomePageState extends State<HomePage>
     );
   }
 
+  void _showQuickLimitedOffer(BuildContext context) {
+    if (!mounted) return;
+
+    final languageCode = context.read<LocaleCubit>().state.locale.languageCode;
+
+    const mockOffer = LimitedOffer(
+      enabled: true,
+      titleEn: 'Limited Time Offer!',
+      titleTr: 'Sınırlı Süre Teklifi!',
+      bodyEn: 'Choose the best package and enjoy special discounts!',
+      bodyTr: 'En iyi paketi seçin ve özel indirimlerden yararlanın!',
+      ctaEn: 'Get Premium Now',
+      ctaTr: 'Premium Al',
+      deepLink: null,
+      oncePerDay: false,
+      createdAt: null,
+      updatedAt: null,
+    );
+
+    LimitedOfferBottomSheet.show(
+      context: context,
+      offer: mockOffer,
+      languageCode: languageCode,
+      analyticsService: getIt<AnalyticsService>(),
+      onCTAPressed: () {
+        debugPrint('Limited offer CTA pressed from home header');
+      },
+      onDismissed: () {
+        debugPrint('Limited offer dismissed from home header');
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -165,6 +198,32 @@ class _HomePageState extends State<HomePage>
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: Colors.red,
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.red.withValues(alpha: 0.4),
+                          blurRadius: 14,
+                          spreadRadius: 1,
+                        ),
+                      ],
+                    ),
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () => _showQuickLimitedOffer(context),
+                        child: const Center(
+                          child: Icon(Icons.diamond, color: Colors.white, size: 22),
+                        ),
+                      ),
                     ),
                   ),
                 ],
